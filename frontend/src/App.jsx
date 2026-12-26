@@ -9,26 +9,7 @@ function App() {
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
 
       <div className="ticks"></div>
 
@@ -54,6 +35,16 @@ function App() {
             </li>
           </ul>
         </div>
+
+        
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+
+
+
         <div id="social">
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#social-icon"></use>
@@ -112,6 +103,12 @@ function App() {
           </ul>
         </div>
       </section>
+
+
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
+      <h1>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorem repudiandae, impedit harum mollitia qui provident eveniet minima veniam quia fugiat veritatis adipisci cupiditate iure eos quam soluta excepturi alias tempore?</h1>
 
       <div className="ticks"></div>
       <section id="spacer"></section>
