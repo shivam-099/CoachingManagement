@@ -36,16 +36,16 @@ const NAV_LINKS = [
 ];
 
 const STATS = [
-  { number: '12+', label: 'Years of Excellence' },
+  { number: '15+', label: 'Years of Excellence' },
   { number: '5,000+', label: 'Students Mentored' },
-  { number: '96%', label: 'Board & Exam Success' },
-  { number: '25+', label: 'Senior Educators' },
+  { number: '99%', label: 'Board Exam Success' },
+  { number: '100%', label: 'Mentorship' },
 ];
 
 const FEATURES = [
   {
     title: 'Experienced Faculty',
-    desc: 'Learn from IIT, NIT, and medical alumni who prioritize deep conceptual clarity over rote memorization.',
+    desc: 'Learn from Experienced Faculties who prioritize deep conceptual clarity over rote memorization.',
     icon: LuUsers,
   },
   {
@@ -54,23 +54,23 @@ const FEATURES = [
     icon: LuTarget,
   },
   {
-    title: 'Dedicated Doubt Support',
-    desc: 'Daily one-on-one doubt counters ensure every student moves forward with complete confidence.',
-    icon: LuCircleHelp,
-  },
-  {
-    title: 'Curated Study Material',
-    desc: 'Concise booklets, graded question banks, and revision notes aligned to the latest exam patterns.',
+    title: 'Revision Classes',
+    desc: 'Weekly one-on-one rivision classes ensure every student moves forward with complete confidence.',
     icon: LuBookOpen,
   },
   {
+    title: 'Dedicated Doubt classes',
+    desc: 'One-on-one doubt explainations ensure every student moves forward with complete confidence.',
+    icon: LuCircleHelp,
+  },
+  {
     title: 'Personal Tracking',
-    desc: 'Small batches of 30–35 students with scheduled parent-teacher reviews and individual guidance.',
+    desc: 'Handle students with scheduled parent-teacher reviews and individual guidance.',
     icon: LuSparkles,
   },
   {
-    title: 'Calm Learning Campus',
-    desc: 'Modern air-conditioned classrooms, smart visual boards, science labs, and a quiet reading room.',
+    title: 'Calm Learning Environment',
+    desc: 'Modern air-conditioned classrooms, smart visual boards, science labs, and a quiet reading room.',  
     icon: LuShieldCheck,
   },
 ];
@@ -353,7 +353,8 @@ export default function Home() {
               href="mailto:contact@omcoachingcenter.com"
               className="hidden md:inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
             >
-              <LuMail className="w-3.5 h-3.5" /> contact@omcoachingcenter.com
+              <LuMail className="w-3.5 h-3.5" /> 
+              omcoachingcenter.com
             </a>
           </div>
         </div>
@@ -435,45 +436,36 @@ export default function Home() {
 
       <main>
         {/* Hero Section — Pure White Editorial Split */}
-        <section id="home" className="bg-white pt-16 pb-20 lg:pt-24 lg:pb-24">
+        <section id="home" className="bg-white pt-4 pb-20 lg:pt-16 lg:pb-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               {/* Left Copy */}
               <div className="lg:col-span-7 space-y-7">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-200 text-xs font-medium text-neutral-600">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-600" />
-                  <span>Classes 8–12 · Boards · IIT-JEE · NEET</span>
+                  <span>Classes 1 - 12 · All Boards</span>
                 </div>
 
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.08] text-neutral-950">
-                  Thoughtful mentorship for{' '}
+                  Thoughtful mentorship for{" "}
                   <span className="text-orange-600">academic excellence.</span>
                 </h1>
 
                 <p className="text-neutral-600 text-base sm:text-lg max-w-xl leading-relaxed">
                   Calm, focused classroom coaching designed to build deep conceptual clarity,
-                  consistent habits, and top results in Board exams, IIT-JEE, NEET, and Olympiads.
+                  consistent habits, and top results in Final exams & Board exams.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <a
                     href="#contact"
-                    className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium px-7 py-3.5 rounded-full transition-colors inline-flex items-center gap-2"
+                    className="bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-medium px-7 py-3.5 rounded-full transition-colors inline-flex items-center gap-2"
                   >
-                    Book a Free Demo <LuArrowRight className="w-4 h-4" />
-                  </a>
-                  <a
-                    href="#courses"
-                    className="bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm font-medium px-7 py-3.5 rounded-full transition-colors"
-                  >
-                    Explore Programs
+                    Conatct for Demo Classes <LuArrowRight className="w-4 h-4" />
                   </a>
                 </div>
 
                 <div className="pt-6 border-t border-neutral-100 flex flex-wrap gap-x-8 gap-y-2 text-xs sm:text-sm text-neutral-500 font-medium">
-                  <span className="inline-flex items-center gap-2">
-                    <LuCheck className="w-4 h-4 text-orange-600" /> Small batches (30–35)
-                  </span>
                   <span className="inline-flex items-center gap-2">
                     <LuCheck className="w-4 h-4 text-orange-600" /> Weekly mock assessments
                   </span>
@@ -517,10 +509,10 @@ export default function Home() {
                           Free Counseling
                         </div>
                         <h2 className="font-display text-2xl font-bold text-neutral-950 tracking-tight">
-                          Request a callback
+                          Request for query
                         </h2>
                         <p className="text-sm text-neutral-500 mt-1">
-                          Merit scholarships available up to 50%.
+                          Limited seats available. Hurry up !
                         </p>
                       </div>
 
@@ -568,7 +560,7 @@ export default function Home() {
                           />
                         </div>
 
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="">
                           <div>
                             <label
                               htmlFor="hero-class"
@@ -584,31 +576,11 @@ export default function Home() {
                               }
                               className={INPUT_CLASS}
                             >
-                              <option>Class 8th-10th</option>
-                              <option>Class 11th</option>
-                              <option>Class 12th</option>
-                              <option>Class 12th Pass / Dropper</option>
-                            </select>
-                          </div>
-                          <div>
-                            <label
-                              htmlFor="hero-exam"
-                              className="block text-xs font-medium text-neutral-700 mb-1.5"
-                            >
-                              Target exam
-                            </label>
-                            <select
-                              id="hero-exam"
-                              value={heroForm.targetExam}
-                              onChange={(e) =>
-                                setHeroForm({ ...heroForm, targetExam: e.target.value })
-                              }
-                              className={INPUT_CLASS}
-                            >
-                              <option>Board Exams</option>
-                              <option>IIT-JEE</option>
-                              <option>NEET</option>
-                              <option>NTSE / Olympiads</option>
+                              <option>Class 1st - 4th ( All Subjects )</option>
+                              <option>Class 5th - 6th ( All Subjects )</option>
+                              <option>Class 7th - 8th ( All Subjects )</option>
+                              <option>Class 9th - 10th ( All Subjects )</option>
+                              <option>Class 11th - 12th ( Only Mathematics )</option>
                             </select>
                           </div>
                         </div>
@@ -617,7 +589,7 @@ export default function Home() {
                           type="submit"
                           className="w-full bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm py-3 rounded-xl transition-colors mt-1 cursor-pointer"
                         >
-                          Request Callback
+                          Submit Inquiry
                         </button>
                         <p className="text-[11px] text-center text-neutral-400">
                           Private &amp; spam-free. We respond within 24 hours.
