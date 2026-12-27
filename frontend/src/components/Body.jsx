@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   LuArrowRight,
-  LuArrowUp,
   LuArrowUpRight,
   LuAtom,
   LuBookOpen,
@@ -11,7 +10,9 @@ import {
   LuCircleCheck,
   LuCircleHelp,
   LuClock,
+  LuFacebook,
   LuGraduationCap,
+  LuInstagram,
   LuMail,
   LuMapPin,
   LuMenu,
@@ -23,6 +24,7 @@ import {
   LuTarget,
   LuUsers,
   LuX,
+  LuYoutube,
 } from 'react-icons/lu';
 
 const NAV_LINKS = [
@@ -33,197 +35,254 @@ const NAV_LINKS = [
   { label: 'FAQ', href: '#faq' },
 ];
 
-const FACULTY = [
-  {
-    name: 'Dr. Anil Kumar',
-    subject: 'Physics',
-    qualification: 'M.Sc., Ph.D. in Physics',
-    experience: '12+ years',
-  },
-  {
-    name: 'Neha Singh',
-    subject: 'Chemistry',
-    qualification: 'M.Sc. Chemistry',
-    experience: '9+ years',
-  },
-  {
-    name: 'Rahul Verma',
-    subject: 'Mathematics',
-    qualification: 'M.Tech., Mathematics Educator',
-    experience: '10+ years',
-  },
-  {
-    name: 'Pooja Sharma',
-    subject: 'Biology',
-    qualification: 'M.Sc. Zoology',
-    experience: '8+ years',
-  },
-];
-
 const STATS = [
   { number: '12+', label: 'Years of Excellence' },
-  { number: '5,000+', label: 'Students Guided' },
-  { number: '96%', label: 'Success Rate' },
-  { number: '25+', label: 'Expert Educators' },
-];
-
-const COURSES = [
-  {
-    title: 'Foundation Course (Class 8th – 10th)',
-    description:
-      'Building strong fundamentals in Mathematics, Science & English. Preparation for NTSE, Olympiads & Board exams.',
-    badge: 'School + Competitive',
-    duration: '1 Year / 2 Years',
-    tags: ['Maths', 'Science', 'NTSE', 'Olympiads'],
-    icon: LuCalculator,
-  },
-  {
-    title: 'Senior Secondary / Board (Class 11th – 12th)',
-    description:
-      'Rigorous curriculum covering CBSE/State Board syllabus for Physics, Chemistry, Mathematics & Biology.',
-    badge: 'Board Excellence',
-    duration: '2 Years',
-    tags: ['Physics', 'Chemistry', 'Maths', 'Biology'],
-    icon: LuGraduationCap,
-  },
-  {
-    title: 'IIT-JEE (Main & Advanced)',
-    description:
-      'Comprehensive coaching with targeted problem-solving, mock tests, and systematic concept clarity for engineering aspirants.',
-    badge: 'Engineering Prep',
-    duration: '1 / 2 Year Intensive',
-    tags: ['JEE Main', 'JEE Advanced', 'Test Series', 'Rankers Batch'],
-    icon: LuAtom,
-  },
-  {
-    title: 'NEET (UG) Preparation',
-    description:
-      'Specialized medical entrance preparation with dedicated Biology modules, NCERT mastery, and full-length simulated tests.',
-    badge: 'Medical Prep',
-    duration: '1 / 2 Year Intensive',
-    tags: ['Biology', 'Chemistry', 'Physics', 'Mock Tests'],
-    icon: LuStethoscope,
-  },
+  { number: '5,000+', label: 'Students Mentored' },
+  { number: '96%', label: 'Board & Exam Success' },
+  { number: '25+', label: 'Senior Educators' },
 ];
 
 const FEATURES = [
   {
     title: 'Experienced Faculty',
-    desc: 'Learn from top educators, IIT/NIT alumni, and subject-matter experts dedicated to student success.',
+    desc: 'Learn from IIT, NIT, and medical alumni who prioritize deep conceptual clarity over rote memorization.',
     icon: LuUsers,
   },
   {
-    title: 'Regular Mock Tests',
-    desc: 'Weekly chapter-wise tests, monthly review exams, and full-length board/entrance mock tests with detailed analytics.',
+    title: 'Structured Testing',
+    desc: 'Weekly chapter assessments and full-length mock exams with clear, actionable performance reports.',
     icon: LuTarget,
   },
   {
-    title: 'Doubt Clearing Sessions',
-    desc: 'Daily dedicated doubt counters and one-on-one sessions to ensure no concept remains unmastered.',
+    title: 'Dedicated Doubt Support',
+    desc: 'Daily one-on-one doubt counters ensure every student moves forward with complete confidence.',
     icon: LuCircleHelp,
   },
   {
-    title: 'Updated Study Material',
-    desc: 'Comprehensive study booklets, curated question banks, and revision notes tailored to current exam patterns.',
+    title: 'Curated Study Material',
+    desc: 'Concise booklets, graded question banks, and revision notes aligned to the latest exam patterns.',
     icon: LuBookOpen,
   },
   {
-    title: 'Personalized Performance Tracking',
-    desc: 'Continuous progress monitoring with regular parent-teacher meets and individual feedback.',
+    title: 'Personal Tracking',
+    desc: 'Small batches of 30–35 students with scheduled parent-teacher reviews and individual guidance.',
     icon: LuSparkles,
   },
   {
-    title: 'Modern Infrastructure',
-    desc: 'Spacious air-conditioned classrooms, fully equipped science labs, and a quiet library space.',
+    title: 'Calm Learning Campus',
+    desc: 'Modern air-conditioned classrooms, smart visual boards, science labs, and a quiet reading room.',
     icon: LuShieldCheck,
   },
+];
+
+const COURSES = [
+  {
+    id: 'foundation',
+    category: 'Foundation',
+    title: 'Foundation Course',
+    level: 'Class 8th – 10th',
+    duration: '1 / 2 Years',
+    description:
+      'Strong fundamentals in Mathematics, Science, and English alongside early preparation for NTSE, Olympiads, and Boards.',
+    highlights: [
+      'NCERT & Olympiad bridge curriculum',
+      'Weekly diagnostic quizzes',
+      'Monthly parent progress updates',
+    ],
+    targetClass: 'Class 8th-10th',
+    targetExam: 'NTSE / Olympiads',
+    icon: LuCalculator,
+  },
+  {
+    id: 'board',
+    category: 'Boards',
+    title: 'Senior Secondary / Board',
+    level: 'Class 11th – 12th',
+    duration: '2 Years',
+    description:
+      'Focused CBSE and State Board preparation across Physics, Chemistry, Mathematics, and Biology with step-marking discipline.',
+    highlights: [
+      'Structured answer-writing workshops',
+      'Past 10-year board paper practice',
+      'Full pre-board test series',
+    ],
+    targetClass: 'Class 12th',
+    targetExam: 'Board Exams',
+    icon: LuGraduationCap,
+  },
+  {
+    id: 'jee',
+    category: 'IIT-JEE',
+    title: 'IIT-JEE (Main & Advanced)',
+    level: 'Class 11th, 12th & Dropper',
+    duration: '1 / 2 Years',
+    description:
+      'Intensive engineering preparation combining rigorous problem solving, adaptive CBT mock tests, and rank-booster revisions.',
+    highlights: [
+      'Daily practice sheets with review',
+      'CBT-mode full-syllabus mock tests',
+      'Dedicated Advanced problem clinics',
+    ],
+    targetClass: 'Class 11th',
+    targetExam: 'IIT-JEE',
+    icon: LuAtom,
+  },
+  {
+    id: 'neet',
+    category: 'NEET',
+    title: 'NEET (UG) Preparation',
+    level: 'Class 11th, 12th & Dropper',
+    duration: '1 / 2 Years',
+    description:
+      'Specialized medical entrance track emphasizing line-by-line NCERT Biology mastery, Chemistry drills, and OMR accuracy.',
+    highlights: [
+      'Complete NCERT assertion-reason drills',
+      'High-yield Physics & Chemistry modules',
+      'Simulated OMR speed & error analysis',
+    ],
+    targetClass: 'Class 11th',
+    targetExam: 'NEET',
+    icon: LuStethoscope,
+  },
+];
+
+const COURSE_FILTERS = ['All', 'Foundation', 'Boards', 'IIT-JEE', 'NEET'];
+
+const RESULT_HIGHLIGHTS = [
+  { value: '140+', label: 'JEE Main & Adv. Selections' },
+  { value: '95+', label: 'NEET (UG) Qualifiers' },
+  { value: '80+', label: 'Scored 95%+ in Boards' },
 ];
 
 const TOPPERS = [
   {
     name: 'Rahul Sharma',
     initials: 'RS',
-    score: '98.4% (CBSE 12th)',
-    exam: 'JEE Main: 99.8 Percentile',
+    score: '98.4%',
+    exam: 'CBSE Class 12th',
+    detail: 'JEE Main: 99.8 Percentile',
+    year: '2025',
     image:
       'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=300&q=80',
-    year: '2025',
   },
   {
     name: 'Priya Patel',
     initials: 'PP',
-    score: 'NEET: 685/720',
-    exam: 'AIR 412 (Medical)',
+    score: '685 / 720',
+    exam: 'NEET (UG)',
+    detail: 'All India Rank 412',
+    year: '2025',
     image:
       'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
-    year: '2025',
   },
   {
     name: 'Amit Verma',
     initials: 'AV',
-    score: '97.2% (Class 10th)',
-    exam: 'State Rank #4 (NTSE Scholar)',
+    score: '97.2%',
+    exam: 'Class 10th Boards',
+    detail: 'State Rank #4 · NTSE Scholar',
+    year: '2025',
     image:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-    year: '2025',
   },
   {
     name: 'Sneha Reddy',
     initials: 'SR',
-    score: 'JEE Advanced: AIR 1284',
-    exam: 'IIT Roorkee Candidate',
+    score: 'AIR 1284',
+    exam: 'JEE Advanced',
+    detail: 'IIT Roorkee Select',
+    year: '2024',
     image:
       'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
-    year: '2024',
+  },
+];
+
+const FACULTY = [
+  {
+    name: 'Dr. Arvind Mishra',
+    initials: 'AM',
+    role: 'Physics · HOD',
+    credentials: 'Ph.D., Ex-IIT Kanpur',
+    experience: '14+ years',
+    focus: 'Mechanics, Electrodynamics & JEE Advanced',
+  },
+  {
+    name: 'Prof. Neha Kulkarni',
+    initials: 'NK',
+    role: 'Chemistry · HOD',
+    credentials: 'M.Sc., NIT Trichy',
+    experience: '11+ years',
+    focus: 'Organic Mechanisms & NCERT Inorganic',
+  },
+  {
+    name: 'Mr. Rajesh Tiwari',
+    initials: 'RT',
+    role: 'Mathematics · HOD',
+    credentials: 'B.Tech, IIT Delhi',
+    experience: '13+ years',
+    focus: 'Calculus, Geometry & Olympiads',
+  },
+  {
+    name: 'Dr. Kavita Nair',
+    initials: 'KN',
+    role: 'Biology · HOD',
+    credentials: 'MBBS, Gold Medalist',
+    experience: '10+ years',
+    focus: 'Physiology, Genetics & NEET Revision',
   },
 ];
 
 const TESTIMONIALS = [
   {
     quote:
-      "Om Coaching Center transformed my approach to Physics and Maths. The teachers don't just teach for exams; they build genuine understanding. Scoring 98% in Boards wouldn't have been possible without them.",
+      "Om Coaching Center transformed my approach to Physics and Maths. The faculty builds genuine understanding instead of shortcuts. Scoring 98% in Boards wouldn't have been possible without them.",
     author: 'Aman Gupta',
-    role: 'Class 12th Topper, IIT-JEE Aspirant',
-    stars: 5,
+    role: 'Class 12th Topper · IIT-JEE Aspirant',
   },
   {
     quote:
-      'The personalized attention and regular doubt-clearing sessions made all the difference for my daughter. The faculty is approachable, encouraging, and updates parents consistently.',
+      'The personal attention and regular doubt-clearing sessions made all the difference for my daughter. Teachers are calm, approachable, and keep parents updated at every step.',
     author: 'Mrs. Sunita Deshmukh',
-    role: 'Parent of Riya (NEET Batch)',
-    stars: 5,
+    role: 'Parent of Riya · NEET Batch',
   },
   {
     quote:
-      'The mock test series at Om Coaching Center matches the actual exam difficulty perfectly. The detailed analysis helped me pinpoint my weak areas and improve rapidly.',
+      'The mock test series matches actual exam difficulty remarkably well. Weekly analysis helped me spot weak chapters early and improve consistently.',
     author: 'Vikram Malhotra',
-    role: 'NTSE Scholar & Class 10th Student',
-    stars: 5,
+    role: 'NTSE Scholar · Class 10th',
   },
 ];
 
 const FAQS = [
   {
     q: 'What courses are offered at Om Coaching Center?',
-    a: 'We offer Foundation Courses (Classes 8th to 10th), Board Preparation (Classes 11th & 12th Science - Physics, Chemistry, Maths, Biology), and focused entrance coaching for IIT-JEE (Main & Advanced) and NEET (UG).',
+    a: 'We offer Foundation Courses (Classes 8th to 10th), Board Preparation (Classes 11th & 12th Science — Physics, Chemistry, Maths, Biology), and entrance coaching for IIT-JEE (Main & Advanced) and NEET (UG).',
   },
   {
     q: 'Do you provide study materials and test series?',
-    a: 'Yes, all students receive comprehensive chapter-wise study booklets, formula guides, question banks, and access to regular weekly and monthly test series matching both board and entrance patterns.',
+    a: 'Yes. Enrolled students receive chapter-wise study booklets, formula guides, curated question banks, and regular weekly and monthly tests modeled on board and entrance patterns.',
   },
   {
     q: 'Are batch sizes limited?',
-    a: 'Yes, we maintain small, optimized batch sizes (typically 30-35 students) to ensure individual attention, personal interaction, and active doubt resolution.',
+    a: 'Yes. We intentionally cap batches at 30–35 students so every student receives direct faculty attention and active doubt resolution.',
   },
   {
     q: 'What is your track record in JEE and NEET?',
-    a: 'Om Coaching Center has a proud history of producing top district rankers, high board percentages (95%+), and consistent selections into premier IITs, NITs, and government medical colleges year after year.',
+    a: 'Over the past decade, we have consistently mentored district rankers, 95%+ board scorers, and selections into IITs, NITs, and government medical colleges.',
   },
   {
-    q: 'Can parents track student progress?',
-    a: 'Absolutely. We provide an online portal/SMS system for attendance and test results, alongside scheduled Parent-Teacher Meetings (PTMs) to discuss academic growth.',
+    q: 'How can parents track student progress?',
+    a: 'Parents receive attendance and test updates via our portal and SMS alerts, along with scheduled Parent-Teacher Meetings to review academic growth.',
   },
 ];
+
+const EMPTY_FORM = {
+  name: '',
+  phone: '',
+  targetClass: 'Class 11th',
+  targetExam: 'IIT-JEE',
+  message: '',
+};
 
 const INPUT_CLASS =
   'w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-200 text-neutral-900 placeholder:text-neutral-400 text-sm outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/5 transition-all';
@@ -243,53 +302,41 @@ function TopperAvatar({ image, name, initials }) {
     <img
       src={image}
       alt={name}
-      loading="lazy"
       onError={() => setFailed(true)}
       className="w-14 h-14 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300 border border-neutral-200 shrink-0"
     />
   );
 }
 
-export default function Body() {
+export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('All');
   const [activeFaq, setActiveFaq] = useState(0);
-  const [inquirySubmitted, setInquirySubmitted] = useState(false);
+  const [heroForm, setHeroForm] = useState(EMPTY_FORM);
+  const [heroSubmitted, setHeroSubmitted] = useState(false);
+  const [contactForm, setContactForm] = useState(EMPTY_FORM);
+  const [contactSubmitted, setContactSubmitted] = useState(false);
 
-  const handleInquirySubmit = (event) => {
-    event.preventDefault();
-    setInquirySubmitted(true);
-    event.currentTarget.reset();
-  };
+  const visibleCourses =
+    activeFilter === 'All'
+      ? COURSES
+      : COURSES.filter((course) => course.category === activeFilter);
 
-  const toggleFaq = (index) => {
-    setActiveFaq((prev) => (prev === index ? null : index));
+  const handleEnquireCourse = (course) => {
+    setContactForm((prev) => ({
+      ...prev,
+      targetClass: course.targetClass,
+      targetExam: course.targetExam,
+      message: `Interested in ${course.title} (${course.level}). Please share batch timings and fee details.`,
+    }));
+    setContactSubmitted(false);
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 antialiased selection:bg-neutral-900 selection:text-white">
       {/* Subtle Top Utility Strip */}
-      <div className="bg-white border-b border-neutral-100 text-xs text-neutral-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-medium text-neutral-700">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-600" />
-            <span>Admissions Open 2026–27</span>
-          </div>
-          <div className="hidden sm:flex items-center gap-5">
-            <a
-              href="tel:+919876543210"
-              className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
-            >
-              <LuPhone className="w-3.5 h-3.5" /> +91 98765 43210
-            </a>
-            <a
-              href="mailto:contact@omcoachingcenter.com"
-              className="hidden md:inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"
-            >
-              <LuMail className="w-3.5 h-3.5" /> contact@omcoachingcenter.com
-            </a>
-          </div>
-        </div>
-      </div>
+      
 
       {/* Minimal Sticky Header */}
       <header className="bg-white/90 backdrop-blur-md border-b border-neutral-200/70 sticky top-0 z-50">
@@ -304,7 +351,7 @@ export default function Body() {
                 Om Coaching Center
               </div>
               <div className="text-[10px] text-neutral-500 font-medium tracking-wider uppercase mt-0.5">
-                Empowering Minds · Shaping Futures
+                Academic Institute
               </div>
             </div>
           </a>
@@ -366,25 +413,25 @@ export default function Body() {
       </header>
 
       <main>
-        {/* Hero Section */}
+        {/* Hero Section — Pure White Editorial Split */}
         <section id="home" className="bg-white pt-16 pb-20 lg:pt-24 lg:pb-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              {/* Hero Text */}
+              {/* Left Copy */}
               <div className="lg:col-span-7 space-y-7">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-200 text-xs font-medium text-neutral-600">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-600" />
-                  <span>Admissions Open for Batch 2026–2027</span>
+                  <span>Classes 8–12 · Boards · IIT-JEE · NEET</span>
                 </div>
 
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.08] text-neutral-950">
-                  Your pathway to{' '}
-                  <span className="text-orange-600">academic &amp; competitive</span> excellence.
+                  Thoughtful mentorship for{' '}
+                  <span className="text-orange-600">academic excellence.</span>
                 </h1>
 
                 <p className="text-neutral-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                  Structured coaching for IIT-JEE, NEET, Board Exams (CBSE/State), NTSE &amp;
-                  Foundation (Class 8–12). Learn from experienced mentors dedicated to your goals.
+                  Calm, focused classroom coaching designed to build deep conceptual clarity,
+                  consistent habits, and top results in Board exams, IIT-JEE, NEET, and Olympiads.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -392,127 +439,170 @@ export default function Body() {
                     href="#contact"
                     className="bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-medium px-7 py-3.5 rounded-full transition-colors inline-flex items-center gap-2"
                   >
-                    Book a Free Demo Class <LuArrowRight className="w-4 h-4" />
+                    Book a Free Demo <LuArrowRight className="w-4 h-4" />
                   </a>
                   <a
                     href="#courses"
                     className="bg-white hover:bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm font-medium px-7 py-3.5 rounded-full transition-colors"
                   >
-                    Explore Courses
+                    Explore Programs
                   </a>
                 </div>
 
                 <div className="pt-6 border-t border-neutral-100 flex flex-wrap gap-x-8 gap-y-2 text-xs sm:text-sm text-neutral-500 font-medium">
                   <span className="inline-flex items-center gap-2">
-                    <LuCheck className="w-4 h-4 text-orange-600" /> 100% Syllabus Covered
+                    <LuCheck className="w-4 h-4 text-orange-600" /> Small batches (30–35)
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <LuCheck className="w-4 h-4 text-orange-600" /> 1-on-1 Doubt Solving
+                    <LuCheck className="w-4 h-4 text-orange-600" /> Weekly mock assessments
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <LuCheck className="w-4 h-4 text-orange-600" /> Weekly Mock Assessments
+                    <LuCheck className="w-4 h-4 text-orange-600" /> 1-on-1 doubt support
                   </span>
                 </div>
               </div>
 
-              {/* Callback Form Card */}
+              {/* Right Minimal Callback Card */}
               <div className="lg:col-span-5">
                 <div className="bg-white border border-neutral-200 rounded-2xl p-7 sm:p-8 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.12)] max-w-md mx-auto lg:ml-auto lg:mr-0">
-                  <div className="mb-6">
-                    <div className="text-xs font-semibold uppercase tracking-widest text-orange-600 mb-1.5">
-                      Scholarships Up to 50%
-                    </div>
-                    <h2 className="font-display text-2xl font-bold text-neutral-950 tracking-tight">
-                      Request a Callback
-                    </h2>
-                    <p className="text-sm text-neutral-500 mt-1">
-                      Fill in details, and our educational counselor will call you.
-                    </p>
-                  </div>
-
-                  <form className="space-y-4" onSubmit={handleInquirySubmit}>
-                    <div>
-                      <label
-                        htmlFor="body-name"
-                        className="block text-xs font-medium text-neutral-700 mb-1.5"
-                      >
-                        Student Name
-                      </label>
-                      <input
-                        id="body-name"
-                        type="text"
-                        placeholder="Enter full name"
-                        className={INPUT_CLASS}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="body-phone"
-                        className="block text-xs font-medium text-neutral-700 mb-1.5"
-                      >
-                        Mobile Number
-                      </label>
-                      <input
-                        id="body-phone"
-                        type="tel"
-                        placeholder="Enter 10-digit phone number"
-                        className={INPUT_CLASS}
-                        required
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <label
-                          htmlFor="body-class"
-                          className="block text-xs font-medium text-neutral-700 mb-1.5"
-                        >
-                          Target Class
-                        </label>
-                        <select id="body-class" className={INPUT_CLASS}>
-                          <option>Class 8th-10th</option>
-                          <option>Class 11th</option>
-                          <option>Class 12th</option>
-                          <option>Class 12th Pass / Dropper</option>
-                        </select>
+                  {heroSubmitted ? (
+                    <div className="py-12 text-center space-y-4">
+                      <div className="w-12 h-12 mx-auto rounded-full bg-neutral-950 text-white flex items-center justify-center">
+                        <LuCircleCheck className="w-6 h-6" />
                       </div>
-                      <div>
-                        <label
-                          htmlFor="body-exam"
-                          className="block text-xs font-medium text-neutral-700 mb-1.5"
-                        >
-                          Target Exam
-                        </label>
-                        <select id="body-exam" className={INPUT_CLASS}>
-                          <option>Board Exams</option>
-                          <option>IIT-JEE</option>
-                          <option>NEET</option>
-                          <option>NTSE / Olympiads</option>
-                        </select>
+                      <h2 className="font-display text-xl font-semibold text-neutral-950">
+                        Request received
+                      </h2>
+                      <p className="text-sm text-neutral-600 max-w-xs mx-auto leading-relaxed">
+                        Thank you, <span className="font-medium text-neutral-900">{heroForm.name}</span>.
+                        Our counselor will contact you regarding{' '}
+                        <span className="font-medium text-neutral-900">{heroForm.targetExam}</span>.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setHeroForm(EMPTY_FORM);
+                          setHeroSubmitted(false);
+                        }}
+                        className="text-xs font-medium text-neutral-900 underline underline-offset-4 hover:text-orange-600 cursor-pointer"
+                      >
+                        Submit another request
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="mb-6">
+                        <div className="text-xs font-semibold uppercase tracking-widest text-orange-600 mb-1.5">
+                          Free Counseling
+                        </div>
+                        <h2 className="font-display text-2xl font-bold text-neutral-950 tracking-tight">
+                          Request a callback
+                        </h2>
+                        <p className="text-sm text-neutral-500 mt-1">
+                          Merit scholarships available up to 50%.
+                        </p>
                       </div>
-                    </div>
-                    <button
-                      type="submit"
-                      className="w-full bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm py-3 rounded-xl transition-colors mt-1 cursor-pointer"
-                    >
-                      Submit Inquiry Now
-                    </button>
-                    <p className="text-[11px] text-center text-neutral-400">
-                      We protect your privacy. No spam guaranteed.
-                    </p>
-                  </form>
 
-                  {inquirySubmitted && (
-                    <div
-                      role="status"
-                      className="mt-4 flex items-start gap-2.5 rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-3 text-xs leading-relaxed text-neutral-700"
-                    >
-                      <LuCircleCheck className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
-                      <span>
-                        Thank you! Your inquiry has been recorded in this demo. Connect a backend to
-                        receive and store real submissions.
-                      </span>
-                    </div>
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          setHeroSubmitted(true);
+                        }}
+                        className="space-y-4"
+                      >
+                        <div>
+                          <label
+                            htmlFor="hero-name"
+                            className="block text-xs font-medium text-neutral-700 mb-1.5"
+                          >
+                            Student name
+                          </label>
+                          <input
+                            id="hero-name"
+                            type="text"
+                            required
+                            value={heroForm.name}
+                            onChange={(e) => setHeroForm({ ...heroForm, name: e.target.value })}
+                            placeholder="Full name"
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="hero-phone"
+                            className="block text-xs font-medium text-neutral-700 mb-1.5"
+                          >
+                            Mobile number
+                          </label>
+                          <input
+                            id="hero-phone"
+                            type="tel"
+                            required  
+                            pattern="[0-9+\s-]{10,15}"
+                            value={heroForm.phone}
+                            onChange={(e) => setHeroForm({ ...heroForm, phone: e.target.value })}
+                            placeholder="10-digit mobile number"
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label
+                              htmlFor="hero-class"
+                              className="block text-xs font-medium text-neutral-700 mb-1.5"
+                            >
+                              Class
+                            </label>
+                            <select
+                              id="hero-class"
+                              value={heroForm.targetClass}
+                              onChange={(e) =>
+                                setHeroForm({ ...heroForm, targetClass: e.target.value })
+                              }
+                              className={INPUT_CLASS}
+                            >
+                              <option>Class 8th-10th</option>
+                              <option>Class 11th</option>
+                              <option>Class 12th</option>
+                              <option>Class 12th Pass / Dropper</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label
+                              htmlFor="hero-exam"
+                              className="block text-xs font-medium text-neutral-700 mb-1.5"
+                            >
+                              Target exam
+                            </label>
+                            <select
+                              id="hero-exam"
+                              value={heroForm.targetExam}
+                              onChange={(e) =>
+                                setHeroForm({ ...heroForm, targetExam: e.target.value })
+                              }
+                              className={INPUT_CLASS}
+                            >
+                              <option>Board Exams</option>
+                              <option>IIT-JEE</option>
+                              <option>NEET</option>
+                              <option>NTSE / Olympiads</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <button
+                          type="submit"
+                          className="w-full bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm py-3 rounded-xl transition-colors mt-1 cursor-pointer"
+                        >
+                          Request Callback
+                        </button>
+                        <p className="text-[11px] text-center text-neutral-400">
+                          Private &amp; spam-free. We respond within 24 hours.
+                        </p>
+                      </form>
+                    </>
                   )}
                 </div>
               </div>
@@ -538,19 +628,19 @@ export default function Body() {
           </div>
         </section>
 
-        {/* Why Choose Us Section */}
+        {/* Why Choose Us */}
         <section id="about" className="bg-white py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-16 space-y-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                Why Om Coaching Center?
+                Why Choose Us
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                Designed for exceptional results.
+                Built around discipline, clarity, and care.
               </h2>
               <p className="text-neutral-600 text-base leading-relaxed">
-                We provide more than just lectures—we offer comprehensive guidance, personalized
-                mentorship, and test strategies that turn potential into top performance.
+                Every detail of our academic system is kept purposefully focused so students learn
+                better with less noise.
               </p>
             </div>
 
@@ -576,65 +666,81 @@ export default function Body() {
         {/* Courses Section */}
         <section id="courses" className="bg-white border-t border-neutral-200/70 py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl mb-14 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                Our Programs
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+              <div className="max-w-xl space-y-3">
+                <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+                  Programs
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
+                  Structured tracks for every goal.
+                </h2>
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                Courses designed around your goals.
-              </h2>
-              <p className="text-neutral-600 text-base">
-                Choose a learning path that matches your class, subject requirements, and target
-                examination.
-              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {COURSE_FILTERS.map((filter) => {
+                  const active = activeFilter === filter;
+                  return (
+                    <button
+                      key={filter}
+                      type="button"
+                      onClick={() => setActiveFilter(filter)}
+                      className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-neutral-950 text-white border-neutral-950'
+                          : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-400 hover:text-neutral-950'
+                      }`}
+                    >
+                      {filter}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
-              {COURSES.map((course) => {
+            <div className="grid md:grid-cols-2 gap-6">
+              {visibleCourses.map((course) => {
                 const Icon = course.icon;
                 return (
                   <article
-                    key={course.title}
+                    key={course.id}
                     className="group flex flex-col bg-white border border-neutral-200/90 hover:border-neutral-400 rounded-2xl p-7 sm:p-8 transition-colors duration-200"
                   >
-                    <div className="mb-6 flex items-center justify-between gap-4">
+                    <div className="flex items-center justify-between gap-4 mb-6">
                       <div className="w-10 h-10 rounded-xl bg-neutral-50 border border-neutral-200/80 text-neutral-900 flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-xs font-medium text-neutral-500">{course.badge}</span>
+                      <span className="text-xs font-medium text-neutral-500">
+                        {course.level} · {course.duration}
+                      </span>
                     </div>
 
                     <h3 className="font-display text-xl font-bold text-neutral-950 tracking-tight">
                       {course.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-neutral-600">
+                    <p className="text-sm text-neutral-600 leading-relaxed mt-2.5">
                       {course.description}
                     </p>
 
-                    <div className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-neutral-500">
-                      <LuClock className="w-3.5 h-3.5 text-orange-600" />
-                      <span>{course.duration}</span>
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {course.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-neutral-200 px-3 py-1 text-[11px] font-medium text-neutral-600"
-                        >
-                          {tag}
-                        </span>
+                    <ul className="mt-6 space-y-2.5 border-t border-neutral-100 pt-5">
+                      {course.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-neutral-700">
+                          <LuCheck className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
 
-                    <div className="mt-auto pt-6 border-t border-neutral-100 flex justify-end">
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-950 hover:text-orange-600 transition-colors"
+                    <div className="mt-auto pt-7 flex items-center justify-between">
+                      <span className="text-xs text-neutral-400 font-medium">
+                        Morning &amp; Evening Batches
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleEnquireCourse(course)}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-950 hover:text-orange-600 transition-colors cursor-pointer"
                       >
-                        Enquire about this course{' '}
-                        <LuArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                      </a>
+                        Enquire <LuArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                      </button>
                     </div>
                   </article>
                 );
@@ -643,22 +749,34 @@ export default function Body() {
           </div>
         </section>
 
-        {/* Results Section */}
+        {/* Results & Toppers */}
         <section id="results" className="bg-white border-t border-neutral-200/70 py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl mb-14 space-y-3">
-              <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                Student Achievements
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+              <div className="max-w-xl space-y-3">
+                <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+                  Results
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
+                  Consistent outcomes, year after year.
+                </h2>
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                Our student results.
-              </h2>
-              <p className="text-neutral-600 text-base">A selection of student achievements.</p>
+
+              <div className="flex flex-wrap gap-8 lg:gap-10">
+                {RESULT_HIGHLIGHTS.map((item) => (
+                  <div key={item.label}>
+                    <div className="font-display text-2xl font-bold text-neutral-950">
+                      {item.value}
+                    </div>
+                    <div className="text-xs text-neutral-500 mt-0.5">{item.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {TOPPERS.map((topper) => (
-                <article
+                <div
                   key={topper.name}
                   className="group bg-white border border-neutral-200/90 hover:border-neutral-400 rounded-2xl p-6 transition-colors duration-200 flex flex-col justify-between"
                 >
@@ -670,72 +788,59 @@ export default function Body() {
                     />
                     <div>
                       <h3 className="font-semibold text-sm text-neutral-950">{topper.name}</h3>
-                      <p className="text-xs text-neutral-500">Batch {topper.year}</p>
+                      <p className="text-xs text-neutral-500">
+                        {topper.exam} · {topper.year}
+                      </p>
                     </div>
                   </div>
+
                   <div className="pt-4 border-t border-neutral-100">
-                    <p className="font-display text-lg font-bold text-neutral-950">
+                    <div className="font-display text-2xl font-bold text-neutral-950">
                       {topper.score}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-orange-600">{topper.exam}</p>
+                    </div>
+                    <div className="text-xs text-orange-600 font-medium mt-1">{topper.detail}</div>
                   </div>
-                </article>
+                </div>
               ))}
             </div>
-
-            <p className="mt-8 text-xs text-neutral-400">
-              Note: Replace sample names, scores, and photographs with verified student records
-              before publishing.
-            </p>
           </div>
         </section>
 
-        {/* Faculty Section */}
+        {/* Faculty */}
         <section id="faculty" className="bg-white border-t border-neutral-200/70 py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-14 space-y-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                Meet the Mentors
+                Faculty
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                Learn from dedicated educators.
+                Led by experienced department heads.
               </h2>
-              <p className="text-neutral-600 text-base">
-                Experienced subject educators who focus on concepts, practice, and individual
-                progress.
-              </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {FACULTY.map((member) => (
-                <article
+                <div
                   key={member.name}
                   className="bg-white border border-neutral-200/90 rounded-2xl p-6 flex flex-col"
                 >
                   <div className="w-12 h-12 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-900 font-display font-bold text-sm flex items-center justify-center mb-5">
-                    {member.name
-                      .split(' ')
-                      .map((part) => part[0])
-                      .join('')
-                      .slice(0, 2)}
+                    {member.initials}
                   </div>
                   <h3 className="font-semibold text-base text-neutral-950">{member.name}</h3>
-                  <p className="mt-0.5 text-xs font-medium text-orange-600">{member.subject}</p>
-                  <p className="mt-2 text-xs text-neutral-500">{member.qualification}</p>
-                  <p className="mt-auto pt-4 border-t border-neutral-100 text-xs font-medium text-neutral-500">
-                    {member.experience} experience
-                  </p>
-                </article>
+                  <div className="text-xs font-medium text-orange-600 mt-0.5">{member.role}</div>
+                  <div className="text-xs text-neutral-500 mt-2">{member.credentials}</div>
+                  <p className="text-sm text-neutral-600 leading-relaxed mt-3">{member.focus}</p>
+                  <div className="mt-auto pt-4 border-t border-neutral-100 text-xs font-medium text-neutral-500">
+                    {member.experience} teaching experience
+                  </div>
+                </div>
               ))}
             </div>
-
-            <p className="mt-8 text-xs text-neutral-400">
-              Faculty profiles are sample content. Update them with actual staff details.
-            </p>
           </div>
         </section>
 
-        {/* Testimonials Section */}
+        {/* Testimonials */}
         <section className="bg-white border-t border-neutral-200/70 py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-xl mb-14 space-y-3">
@@ -743,49 +848,45 @@ export default function Body() {
                 Testimonials
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                What students and parents say.
+                Trusted by students and families.
               </h2>
             </div>
 
-            <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+            <div className="grid md:grid-cols-3 gap-10 md:gap-8">
               {TESTIMONIALS.map((item) => (
                 <blockquote
                   key={item.author}
                   className="flex flex-col justify-between pt-6 border-t border-neutral-200"
                 >
                   <div>
-                    <div className="mb-4 flex gap-0.5 text-orange-500">
-                      {Array.from({ length: item.stars }).map((_, index) => (
-                        <LuStar key={index} className="w-3.5 h-3.5 fill-orange-500" />
+                    <div className="flex items-center gap-0.5 text-orange-500 mb-4">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <LuStar key={i} className="w-3.5 h-3.5 fill-orange-500" />
                       ))}
                     </div>
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-neutral-700">
+                    <p className="text-sm sm:text-[15px] text-neutral-700 leading-relaxed">
                       “{item.quote}”
                     </p>
                   </div>
                   <footer className="mt-6">
-                    <p className="text-sm font-semibold text-neutral-950">{item.author}</p>
-                    <p className="mt-0.5 text-xs text-neutral-500">{item.role}</p>
+                    <div className="text-sm font-semibold text-neutral-950">{item.author}</div>
+                    <div className="text-xs text-neutral-500 mt-0.5">{item.role}</div>
                   </footer>
                 </blockquote>
               ))}
             </div>
-
-            <p className="mt-10 text-xs text-neutral-400">
-              Use testimonials only with permission and after verifying that they are genuine.
-            </p>
           </div>
         </section>
 
-        {/* FAQ Section */}
+        {/* FAQ — Classic Minimal Divider Accordion */}
         <section id="faq" className="bg-white border-t border-neutral-200/70 py-20 lg:py-28">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12 space-y-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                Need Help?
+                FAQ
               </div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                Frequently asked questions.
+                Common questions.
               </h2>
             </div>
 
@@ -796,9 +897,9 @@ export default function Body() {
                   <div key={faq.q}>
                     <button
                       type="button"
+                      onClick={() => setActiveFaq(isOpen ? null : index)}
                       aria-expanded={isOpen}
-                      onClick={() => toggleFaq(index)}
-                      className="flex w-full items-center justify-between gap-6 py-5 text-left cursor-pointer group"
+                      className="w-full py-5 flex items-center justify-between gap-6 text-left cursor-pointer group"
                     >
                       <span className="text-sm sm:text-base font-medium text-neutral-950 group-hover:text-orange-600 transition-colors">
                         {faq.q}
@@ -810,7 +911,7 @@ export default function Body() {
                       />
                     </button>
                     {isOpen && (
-                      <p className="pb-5 text-sm leading-relaxed text-neutral-600 max-w-2xl">
+                      <p className="pb-5 text-sm text-neutral-600 leading-relaxed max-w-2xl">
                         {faq.a}
                       </p>
                     )}
@@ -821,64 +922,195 @@ export default function Body() {
           </div>
         </section>
 
-        {/* Contact Section */}
+        {/* Contact & Admission Inquiry */}
         <section id="contact" className="bg-white border-t border-neutral-200/70 py-20 lg:py-28">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-6 space-y-8">
-              <div className="space-y-3">
-                <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-                  Get in Touch
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              <div className="lg:col-span-5 space-y-8">
+                <div className="space-y-3">
+                  <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+                    Admissions
+                  </div>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
+                    Visit our campus or book a free demo class.
+                  </h2>
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                    Speak directly with our academic team for batch schedules, fee details, and
+                    scholarship assessment dates.
+                  </p>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
-                  Start your learning journey.
-                </h2>
-                <p className="max-w-xl text-sm sm:text-base leading-relaxed text-neutral-600">
-                  Contact our team to ask about courses, batch schedules, fees, and demo classes.
-                  Replace the sample contact details below before publishing.
-                </p>
+
+                <div className="space-y-4 pt-2 border-t border-neutral-100 text-sm text-neutral-600">
+                  <div className="flex items-start gap-3">
+                    <LuMapPin className="w-4 h-4 text-neutral-900 shrink-0 mt-1" />
+                    <span>Sector 4, Central Market, Landmark Tower, 2nd &amp; 3rd Floor</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <LuPhone className="w-4 h-4 text-neutral-900 shrink-0" />
+                    <span>+91 98765 43210 / +91 98765 01234</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <LuMail className="w-4 h-4 text-neutral-900 shrink-0" />
+                    <span>contact@omcoachingcenter.com</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <LuClock className="w-4 h-4 text-neutral-900 shrink-0" />
+                    <span>Mon – Sun · 8:00 AM – 8:00 PM</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-neutral-100 text-sm text-neutral-600">
-                <div className="flex items-center gap-3">
-                  <LuPhone className="w-4 h-4 text-neutral-900 shrink-0" />
-                  <a
-                    className="hover:text-neutral-950 transition-colors"
-                    href="tel:+919876543210"
-                  >
-                    +91 98765 43210
-                  </a>
-                </div>
-                <div className="flex items-center gap-3">
-                  <LuMail className="w-4 h-4 text-neutral-900 shrink-0" />
-                  <a
-                    className="hover:text-neutral-950 transition-colors"
-                    href="mailto:contact@omcoachingcenter.com"
-                  >
-                    contact@omcoachingcenter.com
-                  </a>
-                </div>
-                <div className="flex items-start gap-3">
-                  <LuMapPin className="w-4 h-4 text-neutral-900 shrink-0 mt-1" />
-                  <span>Sector 4, Central Market, Landmark Tower</span>
-                </div>
-              </div>
-            </div>
+              <div className="lg:col-span-7">
+                <div className="bg-white border border-neutral-200 rounded-2xl p-7 sm:p-9">
+                  {contactSubmitted ? (
+                    <div className="py-12 text-center space-y-4">
+                      <div className="w-12 h-12 mx-auto rounded-full bg-neutral-950 text-white flex items-center justify-center">
+                        <LuCircleCheck className="w-6 h-6" />
+                      </div>
+                      <h3 className="font-display text-2xl font-semibold text-neutral-950">
+                        Inquiry submitted
+                      </h3>
+                      <p className="text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
+                        Thank you,{' '}
+                        <span className="font-medium text-neutral-900">{contactForm.name}</span>. We
+                        will reach out at{' '}
+                        <span className="font-medium text-neutral-900">{contactForm.phone}</span>{' '}
+                        with demo class and batch details.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setContactForm(EMPTY_FORM);
+                          setContactSubmitted(false);
+                        }}
+                        className="text-sm font-medium text-neutral-950 underline underline-offset-4 hover:text-orange-600 cursor-pointer"
+                      >
+                        Send another inquiry
+                      </button>
+                    </div>
+                  ) : (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        setContactSubmitted(true);
+                      }}
+                      className="space-y-4"
+                    >
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            htmlFor="contact-name"
+                            className="block text-xs font-medium text-neutral-700 mb-1.5"
+                          >
+                            Student name
+                          </label>
+                          <input
+                            id="contact-name"
+                            type="text"
+                            required
+                            value={contactForm.name}
+                            onChange={(e) =>
+                              setContactForm({ ...contactForm, name: e.target.value })
+                            }
+                            placeholder="Full name"
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="contact-phone"
+                            className="block text-xs font-medium text-neutral-700 mb-1.5"
+                          >
+                            Phone number
+                          </label>
+                          <input
+                            id="contact-phone"
+                            type="tel"
+                            required
+                            pattern="[0-9+\s-]{10,15}"
+                            value={contactForm.phone}
+                            onChange={(e) =>
+                              setContactForm({ ...contactForm, phone: e.target.value })
+                            }
+                            placeholder="10-digit mobile number"
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+                      </div>
 
-            <div className="lg:col-span-6">
-              <div className="bg-white border border-neutral-200 rounded-2xl p-7 sm:p-9 max-w-lg lg:ml-auto">
-                <h3 className="font-display text-2xl font-bold text-neutral-950 tracking-tight">
-                  Have a question?
-                </h3>
-                <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-                  Call or email us using the contact details. The callback form is available at the
-                  top of this page.
-                </p>
-                <a
-                  href="tel:+919876543210"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-neutral-950 hover:bg-neutral-800 px-6 py-3 text-sm font-medium text-white transition-colors"
-                >
-                  Call now <LuPhone className="w-4 h-4" />
-                </a>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            htmlFor="contact-class"
+                            className="block text-xs font-medium text-neutral-700 mb-1.5"
+                          >
+                            Target class
+                          </label>
+                          <select
+                            id="contact-class"
+                            value={contactForm.targetClass}
+                            onChange={(e) =>
+                              setContactForm({ ...contactForm, targetClass: e.target.value })
+                            }
+                            className={INPUT_CLASS}
+                          >
+                            <option>Class 8th-10th</option>
+                            <option>Class 11th</option>
+                            <option>Class 12th</option>
+                            <option>Class 12th Pass / Dropper</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="contact-exam"
+                            className="block text-xs font-medium text-neutral-700 mb-1.5"
+                          >
+                            Target exam
+                          </label>
+                          <select
+                            id="contact-exam"
+                            value={contactForm.targetExam}
+                            onChange={(e) =>
+                              setContactForm({ ...contactForm, targetExam: e.target.value })
+                            }
+                            className={INPUT_CLASS}
+                          >
+                            <option>Board Exams</option>
+                            <option>IIT-JEE</option>
+                            <option>NEET</option>
+                            <option>NTSE / Olympiads</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="contact-message"
+                          className="block text-xs font-medium text-neutral-700 mb-1.5"
+                        >
+                          Message (optional)
+                        </label>
+                        <textarea
+                          id="contact-message"
+                          rows={3}
+                          value={contactForm.message}
+                          onChange={(e) =>
+                            setContactForm({ ...contactForm, message: e.target.value })
+                          }
+                          placeholder="Preferred batch timing or questions..."
+                          className={`${INPUT_CLASS} resize-none`}
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm px-7 py-3 rounded-full transition-colors inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        Submit Inquiry <LuArrowRight className="w-4 h-4" />
+                      </button>
+                    </form>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -886,33 +1118,97 @@ export default function Body() {
       </main>
 
       {/* Minimal White Footer */}
-      <footer className="bg-white border-t border-neutral-200 py-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="relative w-8 h-8 rounded-lg bg-neutral-950 text-white font-display font-bold text-xs flex items-center justify-center">
-              OM
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-orange-600 border-2 border-white" />
+      <footer className="bg-white border-t border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2.5">
+                <div className="relative w-8 h-8 rounded-lg bg-neutral-950 text-white font-display font-bold text-xs flex items-center justify-center">
+                  OM
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-orange-600 border-2 border-white" />
+                </div>
+                <span className="font-display font-bold text-sm text-neutral-950">
+                  Om Coaching Center
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-xs">
+                Empowering minds and shaping futures since 2014 through disciplined mentorship.
+              </p>
+              <div className="flex items-center gap-2.5 pt-1 text-neutral-500">
+                <a
+                  href="#contact"
+                  aria-label="Instagram"
+                  className="p-2 rounded-lg border border-neutral-200 hover:border-neutral-900 hover:text-neutral-950 transition-colors"
+                >
+                  <LuInstagram className="w-4 h-4" />
+                </a>
+                <a
+                  href="#contact"
+                  aria-label="YouTube"
+                  className="p-2 rounded-lg border border-neutral-200 hover:border-neutral-900 hover:text-neutral-950 transition-colors"
+                >
+                  <LuYoutube className="w-4 h-4" />
+                </a>
+                <a
+                  href="#contact"
+                  aria-label="Facebook"
+                  className="p-2 rounded-lg border border-neutral-200 hover:border-neutral-900 hover:text-neutral-950 transition-colors"
+                >
+                  <LuFacebook className="w-4 h-4" />
+                </a>
+              </div>
             </div>
+
             <div>
-              <p className="font-display font-bold text-sm text-neutral-950 leading-none">
-                Om Coaching Center
-              </p>
-              <p className="mt-0.5 text-[11px] text-neutral-500">
-                Empowering Minds · Shaping Futures
-              </p>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-neutral-950 mb-4">
+                Navigation
+              </h4>
+              <ul className="space-y-2.5 text-sm text-neutral-500">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href} className="hover:text-neutral-950 transition-colors">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-neutral-950 mb-4">
+                Programs
+              </h4>
+              <ul className="space-y-2.5 text-sm text-neutral-500">
+                {COURSES.map((course) => (
+                  <li key={course.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleEnquireCourse(course)}
+                      className="hover:text-neutral-950 transition-colors text-left cursor-pointer"
+                    >
+                      {course.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-neutral-950 mb-4">
+                Contact
+              </h4>
+              <ul className="space-y-2.5 text-sm text-neutral-500">
+                <li>Sector 4, Central Market, Landmark Tower</li>
+                <li>+91 98765 43210</li>
+                <li>contact@omcoachingcenter.com</li>
+              </ul>
             </div>
           </div>
 
-          <p className="text-xs text-neutral-400">
-            © {new Date().getFullYear()} Om Coaching Center. All rights reserved.
-          </p>
-
-          <a
-            href="#home"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-950 hover:text-orange-600 transition-colors"
-          >
-            Back to top <LuArrowUp className="w-4 h-4" />
-          </a>
+          <div className="mt-12 pt-6 border-t border-neutral-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-400">
+            <p>© 2026 Om Coaching Center. All rights reserved.</p>
+            <p>Empowering Minds · Shaping Futures</p>
+          </div>
         </div>
       </footer>
     </div>
