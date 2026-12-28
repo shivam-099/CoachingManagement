@@ -1,4 +1,4 @@
-const AdminStats = () => {
+const EnquireStats = () => {
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -54,4 +54,4 @@ const AdminStats = () => {
   );
 };
 
-export default AdminStats;
+export default EnquireStats;

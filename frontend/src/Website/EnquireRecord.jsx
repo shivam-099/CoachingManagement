@@ -1,27 +1,13 @@
-import {
-  LuArrowUpRight,
-  LuCalendar,
-  LuClock,
-  LuDownload,
-  LuGraduationCap,
-  LuMessageSquare,
-  LuPencil,
-  LuPhone,
-  LuPlus,
-  LuSave,
-  LuSearch,
-  LuTrash2,
-} from 'react-icons/lu';
 import Footer from '../components/Footer';
 import { useState } from 'react';
 import { COURSES } from '../data/courses';
-import AdminHeader from '../AdminUI/AdminHeader';
-import AdminStats from '../AdminUI/AdminStats';
-import AdminFilter from '../AdminUI/AdminFilter';
-import AdminRecord from '../AdminUI/AdminRecord';
-import AdminDetail from '../AdminUI/AdminDetail';
+import AdminHeader from '../components/EnquireHeader';
+import AdminStats from '../components/EnquireStats';
+import AdminFilter from '../components/EnquireFilter';
+import AdminRecord from '../components/EnquireTable';
+import AdminDetail from '../components/EnquireDetail';
 
-export default function Admin() {
+export default function EnquireRecord() {
 
   const [courses, setCourses] = useState([]);
 

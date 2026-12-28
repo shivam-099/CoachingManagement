@@ -6,7 +6,7 @@ const Faculty = ({ faculty, testimonials }) => {
     <div>
         <section id="faculty" className="bg-white border-t border-neutral-200/70 py-8 lg:py-10">
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="max-w-2xl mb-14 space-y-3">
+                    <div className="max-w-2xl mb-10 space-y-3">
                       <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
                         Faculty
                       </div>

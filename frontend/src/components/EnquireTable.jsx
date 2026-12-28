@@ -1,6 +1,6 @@
 import React from 'react'
 
-const AdminRecord = () => {
+const EnquireTable = () => {
   return (
     <div>
       <div className="lg:col-span-7 xl:col-span-8 bg-white border border-neutral-200 rounded-2xl overflow-hidden">
@@ -203,4 +203,4 @@ const AdminRecord = () => {
   )
 }
 
-export default AdminRecord
+export default EnquireTable

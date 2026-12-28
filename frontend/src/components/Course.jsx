@@ -21,7 +21,7 @@ const Course = ({ courses } ) => {
   return (
     <section id="courses" className="bg-white border-t border-neutral-200/70 py-8 lg:py-10">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7 lg:mb-12">
                   <div className="max-w-xl space-y-3">
                     <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
                       Programs

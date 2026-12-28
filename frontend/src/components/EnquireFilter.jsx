@@ -1,7 +1,7 @@
 import React from 'react'
 import { LuSearch } from 'react-icons/lu'
 
-const AdminFilter = () => {
+const EnquireFilter = () => {
   return (
     <div>
       {/* Search & Filters */}
@@ -65,4 +65,4 @@ const AdminFilter = () => {
   )
 }
 
-export default AdminFilter
+export default EnquireFilter

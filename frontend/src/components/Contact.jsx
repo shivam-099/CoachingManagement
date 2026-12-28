@@ -17,10 +17,10 @@ const Contact = () => {
       const [contactForm, setContactForm] = useState(EMPTY_FORM);
         const [contactSubmitted, setContactSubmitted] = useState(false);
   return (
-    <section id="contact" className="bg-white border-t border-neutral-200/70 py-20 ">
+    <section id="contact" className="bg-white border-t border-neutral-200/70 py-10 ">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-                  <div className="lg:col-span-5 space-y-8">
+                <div className="flex gap-10 lg:gap-32 lg:px-10 flex-col lg:flex-row">
+                  <div className="flex-1 lg:col-span-5 space-y-8 ">
                     <div className="space-y-3">
                       <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">
                         Admissions
@@ -54,7 +54,7 @@ const Contact = () => {
                     </div>
                   </div>
     
-                  <div className="lg:col-span-7">
+                  <div className="flex-1 lg:col-span-7">
                     <div className="bg-white border border-neutral-200 rounded-2xl p-7 sm:p-9">
                       {contactSubmitted ? (
                         <div className="py-12 text-center space-y-4">

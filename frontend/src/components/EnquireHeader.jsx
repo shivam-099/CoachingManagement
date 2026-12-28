@@ -1,6 +1,6 @@
 import { LuArrowUpRight, LuDownload, LuPlus } from 'react-icons/lu'
 
-const AdminHeader = () => {
+const EnquireHeader = () => {
   return (
     <div>
       <header className="bg-white/90 border-b border-neutral-200/70 sticky top-0 z-40">
@@ -47,4 +47,4 @@ const AdminHeader = () => {
   )
 }
 
-export default AdminHeader
+export default EnquireHeader

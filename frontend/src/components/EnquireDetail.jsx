@@ -1,7 +1,7 @@
 import React from 'react'
 import { LuCalendar, LuClock, LuGraduationCap, LuMessageSquare, LuPencil, LuPhone, LuSave, LuTrash2 } from 'react-icons/lu'
 
-const AdminDetail = () => {
+const EnquireDetail = () => {
   return (
     <div>
       <aside className="lg:col-span-5 xl:col-span-4 bg-white border border-neutral-200 rounded-2xl px-6 py-9 lg:top-24 space-y-6">
@@ -59,4 +59,4 @@ const AdminDetail = () => {
   )
 }
 
-export default AdminDetail
+export default EnquireDetail
