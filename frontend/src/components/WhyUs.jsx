@@ -1,6 +1,6 @@
 const WhyUs = ({ features }) => {
   return (
-    <section id="about" className="bg-white py-20 lg:py-28">
+    <section id="about" className="bg-white py-8 lg:py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-16 space-y-3">
               <div className="text-xs font-semibold uppercase tracking-widest text-orange-600">

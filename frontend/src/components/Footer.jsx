@@ -2,7 +2,7 @@ import { LuInstagram,LuYoutube,LuFacebook, LuCalculator, LuGraduationCap,LuAtom,
 import { Link } from 'react-router';
 import { NAV_LINKS } from '../data/nav';
 
-const Footer = ({ courses }) => {
+const Footer = ({ courses = [] }) => {
   return (
     <footer className="bg-white border-t border-neutral-200">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
