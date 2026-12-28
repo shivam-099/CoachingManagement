@@ -5,6 +5,10 @@ export const NAV_LINKS = [
   { label: 'Faculty', to: '/faculty' },
   { label: 'FAQ', to: '/faq' },
   { label: 'Enquire', to: '/enquire' },
+  { label: 'Admin', to: '/admin/dashboard' },
+  { label: 'Teacher', to: '/teacher/dashboard' },
+  { label: 'Student', to: '/student/dashboard' },
 ];
 
 export default NAV_LINKS;
+
