@@ -15,7 +15,7 @@ const Hero = () => {
     const [heroForm, setHeroForm] = useState(EMPTY_FORM);
     const [heroSubmitted, setHeroSubmitted] = useState(false);
   return (
-    <section id="home" className="bg-white pt-16 pb-20 lg:pt-24 lg:pb-24">
+    <section id="home" className="bg-white pt-6 pb-20 lg:pt-10 lg:pb-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                   {/* Left Copy */}

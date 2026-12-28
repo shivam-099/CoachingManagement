@@ -1,12 +1,11 @@
-import React from 'react'
 import { LuArrowUpRight, LuDownload, LuPlus } from 'react-icons/lu'
 
-const adminHeader = () => {
+const AdminHeader = () => {
   return (
     <div>
-      <header className="bg-white/90 backdrop-blur-md border-b border-neutral-200/70 sticky top-0 z-40">
+      <header className="bg-white/90 border-b border-neutral-200/70 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-          <a href="/" className="flex items-center gap-3 shrink-0 group">
+          <a href="/" className="flex items-center gap-3">
             <div className="relative w-9 h-9 rounded-lg bg-neutral-950 text-white font-display font-bold text-sm flex items-center justify-center tracking-wide">
               OM
               <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-orange-600 border-2 border-white" />
@@ -16,7 +15,7 @@ const adminHeader = () => {
                 Om Coaching Center
               </div>
               <div className="text-[10px] text-neutral-500 font-medium tracking-wider uppercase mt-0.5">
-                Admissions Admin
+                 Admin Panel
               </div>
             </div>
           </a>
@@ -48,4 +47,4 @@ const adminHeader = () => {
   )
 }
 
-export default adminHeader
+export default AdminHeader
