@@ -4,7 +4,7 @@ import Hero from "../components/Hero"
 import Stats from "../components/Stats"
 import NAV_LINKS from "../data/nav"
 import Footer from "../components/Footer"
-import { COURSES } from '../data/Courses';
+import { COURSES } from '../data/courses';
 
 
 
