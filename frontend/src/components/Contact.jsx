@@ -92,47 +92,21 @@ const Contact = () => {
                         >
                           <div className="grid sm:grid-cols-2 gap-4">
                             <div>
-                              <label
-                                htmlFor="contact-name"
-                                className="block text-xs font-medium text-neutral-700 mb-1.5"
-                              >
-                                Student name
-                              </label>
-                              <input
-                                id="contact-name"
-                                type="text"
-                                required
-                                value={contactForm.name}
-                                onChange={(e) =>
-                                  setContactForm({ ...contactForm, name: e.target.value })
-                                }
-                                placeholder="Full name"
-                                className={INPUT_CLASS}
-                              />
+                              <label htmlFor="contact-name" className="block text-xs font-medium text-neutral-700 mb-1.5">Student name</label>
+
+                              <input id="contact-name" type="text" required placeholder="Student Full name" className={INPUT_CLASS}/>
+
                             </div>
+
                             <div>
-                              <label
-                                htmlFor="contact-phone"
-                                className="block text-xs font-medium text-neutral-700 mb-1.5"
-                              >
-                                Phone number
-                              </label>
-                              <input
-                                id="contact-phone"
-                                type="tel"
-                                required
-                                pattern="[0-9+\s-]{10,15}"
-                                value={contactForm.phone}
-                                onChange={(e) =>
-                                  setContactForm({ ...contactForm, phone: e.target.value })
-                                }
-                                placeholder="10-digit mobile number"
-                                className={INPUT_CLASS}
-                              />
+                              <label htmlFor="contact-phone" className="block text-xs font-medium text-neutral-700 mb-1.5">Phone number</label>
+
+                              <input id="contact-phone" type="tel" required pattern="[0-9+\s-]{10,15}" placeholder="10-digit mobile number" className={INPUT_CLASS}/>
+
                             </div>
                           </div>
     
-                          <div className="grid sm:grid-cols-2 gap-4">
+                          <div className="grid gap-4">
                             <div>
                               <label
                                 htmlFor="contact-class"
@@ -140,40 +114,14 @@ const Contact = () => {
                               >
                                 Target class
                               </label>
-                              <select
-                                id="contact-class"
-                                value={contactForm.targetClass}
-                                onChange={(e) =>
-                                  setContactForm({ ...contactForm, targetClass: e.target.value })
-                                }
-                                className={INPUT_CLASS}
-                              >
+
+                              <select id="contact-class" value={contactForm.targetClass}  className={INPUT_CLASS}>
                                 <option>Class 8th-10th</option>
                                 <option>Class 11th</option>
                                 <option>Class 12th</option>
                                 <option>Class 12th Pass / Dropper</option>
                               </select>
-                            </div>
-                            <div>
-                              <label
-                                htmlFor="contact-exam"
-                                className="block text-xs font-medium text-neutral-700 mb-1.5"
-                              >
-                                Target exam
-                              </label>
-                              <select
-                                id="contact-exam"
-                                value={contactForm.targetExam}
-                                onChange={(e) =>
-                                  setContactForm({ ...contactForm, targetExam: e.target.value })
-                                }
-                                className={INPUT_CLASS}
-                              >
-                                <option>Board Exams</option>
-                                <option>IIT-JEE</option>
-                                <option>NEET</option>
-                                <option>NTSE / Olympiads</option>
-                              </select>
+
                             </div>
                           </div>
     
@@ -184,16 +132,12 @@ const Contact = () => {
                             >
                               Message (optional)
                             </label>
+
                             <textarea
                               id="contact-message"
-                              rows={3}
-                              value={contactForm.message}
-                              onChange={(e) =>
-                                setContactForm({ ...contactForm, message: e.target.value })
-                              }
-                              placeholder="Preferred batch timing or questions..."
-                              className={`${INPUT_CLASS} resize-none`}
-                            />
+                              rows={4}
+                              placeholder="Preferred batch timing or questions..." className={`${INPUT_CLASS} resize-none`}/>
+                              
                           </div>
     
                           <button
@@ -202,6 +146,7 @@ const Contact = () => {
                           >
                             Submit Inquiry <LuArrowRight className="w-4 h-4" />
                           </button>
+
                         </form>
                       )}
                     </div>

@@ -118,37 +118,23 @@ const Hero = () => {
                               >
                                 Student name
                               </label>
-                              <input
-                                id="hero-name"
-                                type="text"
-                                required
-                                value={heroForm.name}
-                                onChange={(e) => setHeroForm({ ...heroForm, name: e.target.value })}
-                                placeholder="Full name"
-                                className={INPUT_CLASS}
-                              />
+
+                              <input id="hero-name" type="text" required placeholder="Student Full name" className={INPUT_CLASS}/>
+
                             </div>
     
-                            <div>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div>
                               <label
                                 htmlFor="hero-phone"
                                 className="block text-xs font-medium text-neutral-700 mb-1.5"
                               >
                                 Mobile number
                               </label>
-                              <input
-                                id="hero-phone"
-                                type="tel"
-                                required
-                                pattern="[0-9+\s-]{10,15}"
-                                value={heroForm.phone}
-                                onChange={(e) => setHeroForm({ ...heroForm, phone: e.target.value })}
-                                placeholder="10-digit mobile number"
-                                className={INPUT_CLASS}
-                              />
+
+                              <input id="hero-phone" type="tel" required pattern="[0-9+\s-]{10,15}" placeholder="10-digit mobile number" className={INPUT_CLASS}/>
+
                             </div>
-    
-                            <div className="grid grid-cols-2 gap-3">
                               <div>
                                 <label
                                   htmlFor="hero-class"
@@ -156,41 +142,27 @@ const Hero = () => {
                                 >
                                   Class
                                 </label>
-                                <select
-                                  id="hero-class"
-                                  value={heroForm.targetClass}
-                                  onChange={(e) =>
-                                    setHeroForm({ ...heroForm, targetClass: e.target.value })
-                                  }
-                                  className={INPUT_CLASS}
-                                >
+
+                                <select id="hero-class" className={INPUT_CLASS}>
                                   <option>Class 8th-10th</option>
                                   <option>Class 11th</option>
                                   <option>Class 12th</option>
                                   <option>Class 12th Pass / Dropper</option>
                                 </select>
+
                               </div>
-                              <div>
-                                <label
-                                  htmlFor="hero-exam"
-                                  className="block text-xs font-medium text-neutral-700 mb-1.5"
-                                >
-                                  Target exam
-                                </label>
-                                <select
-                                  id="hero-exam"
-                                  value={heroForm.targetExam}
-                                  onChange={(e) =>
-                                    setHeroForm({ ...heroForm, targetExam: e.target.value })
-                                  }
-                                  className={INPUT_CLASS}
-                                >
-                                  <option>Board Exams</option>
-                                  <option>IIT-JEE</option>
-                                  <option>NEET</option>
-                                  <option>NTSE / Olympiads</option>
-                                </select>
-                              </div>
+                            </div>
+
+                            <div>
+                              <label
+                                htmlFor="hero-phone"
+                                className="block text-xs font-medium text-neutral-700 mb-1.5"
+                              >
+                                Message (optional)
+                              </label>
+
+                              <input id="hero-phone" type="tel" required pattern="[0-9+\s-]{10,15}" placeholder="Preferred batch timing or questions..." className={INPUT_CLASS}/>
+
                             </div>
     
                             <button

@@ -6,6 +6,7 @@ import ResultsPage from './pages/ResultsPage'
 import FacultyPage from './pages/FacultyPage'
 import FAQPage from './pages/FAQPage'
 import ContactUsPage from './pages/ContactUsPage'
+import Admin from './pages/Admin'
 
 const App = () => {
   return (
@@ -18,7 +19,7 @@ const App = () => {
         <Route path="/faculty" element={<FacultyPage />} />
         <Route path="/faq" element={<FAQPage />} />
         <Route path="/contact-us" element={<ContactUsPage />} />
-        {/* <Route path="*" element={<Navigate to="/" replace />} /> */}
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </div>
   )
