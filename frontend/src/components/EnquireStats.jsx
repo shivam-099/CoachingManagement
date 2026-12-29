@@ -17,7 +17,7 @@ const EnquireStats = () => {
       </div>
 
       <section className="lg:flex lg:items-center border-neutral-200 py-4 lg:py-5 grid grid-cols-2 lg:justify-between lg:border-b lg:px-20">
-        <div className="space-y-1">
+        <div className="space-y-1 ">
           <div className="font-display text-3xl font-bold tracking-tight text-neutral-950">
             120
           </div>

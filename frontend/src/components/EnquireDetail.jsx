@@ -1,10 +1,9 @@
-import React from 'react'
 import { LuCalendar, LuClock, LuGraduationCap, LuMessageSquare, LuPencil, LuPhone, LuSave, LuTrash2 } from 'react-icons/lu'
 
 const EnquireDetail = () => {
   return (
     <div>
-      <aside className="lg:col-span-5 xl:col-span-4 bg-white border border-neutral-200 rounded-2xl px-6 py-9 lg:top-24 space-y-6">
+      <aside className="lg:col-span-5 xl:col-span-4 bg-white border border-neutral-200 rounded-2xl px-6 lg:px-10 py-9 lg:top-24 space-y-6">
             {/* Identity Header */}
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-12 h-12 rounded-full bg-neutral-950 text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
@@ -24,7 +23,7 @@ const EnquireDetail = () => {
             </div>
 
             {/* Contact & Metadata */}
-            <div className="space-y-3 pt-4 border-t border-neutral-100 text-sm">
+            <div className="space-y-3 pt-4 border-neutral-100 text-sm">
               <div className="flex items-center gap-3 text-neutral-700">
                 <LuPhone className="w-4 h-4 text-neutral-400 shrink-0" />
                 <a
