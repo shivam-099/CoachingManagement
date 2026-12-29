@@ -6,24 +6,19 @@ import ResultsPage from './Website/ResultsPage'
 import FacultyPage from './Website/FacultyPage'
 import FAQPage from './Website/FAQPage'
 import ContactUsPage from './Website/ContactUsPage'
-import Admin from './Website/EnquireRecord'
 import EnquireRecord from './Website/EnquireRecord'
-import Dashboard from './Admin/pages/Dashboard'
-import Teacher from './Admin/pages/Teacher'
-import Student from './Admin/pages/Student'
-import ClassesPage from './Admin/pages/ClassesPage'
-import BatchPage from './Admin/pages/BatchPage'
-import AssignmentPage from './Admin/pages/AssignmentPage'
-import ResultPage from './Admin/pages/ResultPage'
-import NoticePage from './Admin/pages/NoticePage'
-import GroupDiscussionPage from './Admin/pages/GroupDiscussionPage'
-import FeesPage from './Admin/pages/FeesPage'
-import ProfilePage from './Admin/pages/ProfilePage'
+import StudentDashboard from './Student/StudentDashboard'
+import AdminDashboard from './Admin/AdminDashboard'
+import TeacherDashboard from './Teacher/pages/TeacherDashboard'
+import Assignment from './Teacher/pages/Assignment'
 
 const App = () => {
   return (
     <div>
       <Routes>
+
+        {/* Website Routing */}
+
         <Route path="/" element={<Home />} />
         <Route path="/why-us" element={<WhyUsPage />} />
         <Route path="/courses" element={<CoursePage />} />
@@ -32,18 +27,26 @@ const App = () => {
         <Route path="/faq" element={<FAQPage />} />
         <Route path="/contact-us" element={<ContactUsPage />} />
         <Route path="/enquire" element={<EnquireRecord />} />
-        <Route path="/Admin/dashboard" element={<Dashboard/>} />
-        <Route path="/Admin/teacher" element={<Teacher/>} />
-        <Route path="/Admin/student" element={<Student/>} />
-        <Route path="/Admin/classes" element={<ClassesPage/>} />
-        <Route path="/Admin/batches" element={<BatchPage/>} />
-        <Route path="/Admin/assignments" element={<AssignmentPage/>} />
-        <Route path="/Admin/results" element={<ResultPage/>} />
-        <Route path="/Admin/notices" element={<NoticePage/>} />
-        <Route path="/Admin/group-discussion" element={<GroupDiscussionPage/>} />
-        <Route path="/Admin/fees" element={<FeesPage/>} />
-        <Route path="/Admin/profile" element={<ProfilePage/>} />
-        <Route path="/profile" element={<ProfilePage/>} />
+
+        {/* Admin Routing */}
+
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+
+
+        {/* Teacher Routing */}
+
+        <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
+        <Route path="/teacher/assignments" element={<Assignment />} />
+
+
+
+        {/* Student Routing */}
+
+        <Route path="/student/dashboard" element={<StudentDashboard />} />
+
+
+
       </Routes>
     </div>
   )
