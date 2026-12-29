@@ -2,23 +2,22 @@ import { Stats } from '../data/Stats'
 
 const DashStat = () => {
   return (
-    <section aria-label="Teaching overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {Stats.map(({ id, title, value, badge, badgeColor, icon: Icon, iconBg }) => (
-        <article
-          key={id}
-          className="rounded-2xl border border-neutral-200/80 bg-white p-4 shadow-sm shadow-neutral-900/[0.02] sm:p-5"
-        >
-          <div className="flex items-center justify-between">
-            <span className={`grid h-10 w-10 place-items-center rounded-xl ${iconBg}`}>
-              <Icon size={18} />
-            </span>
-            <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${badgeColor}`}>
-              {badge}
-            </span>
+    <section
+      aria-label="Teaching overview"
+      className="grid grid-cols-2 gap-8 border-y border-neutral-200 py-8 sm:py-10 lg:grid-cols-4"
+    >
+      {Stats.map(({ id, title, value, badge, valueColor }) => (
+        <div key={id} className="space-y-1.5">
+          <div
+            className={`font-display text-3xl font-bold tracking-tight sm:text-4xl ${
+              valueColor || 'text-neutral-950'
+            }`}
+          >
+            {value}
           </div>
-          <p className="mt-5 text-xs font-medium text-neutral-500">{title}</p>
-          <p className="mt-1 font-display text-2xl font-bold tracking-tight">{value}</p>
-        </article>
+          <div className="text-xs font-medium text-neutral-600 sm:text-sm">{title}</div>
+          <div className="text-xs text-neutral-400">{badge}</div>
+        </div>
       ))}
     </section>
   )
