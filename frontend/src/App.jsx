@@ -9,7 +9,8 @@ import ContactUsPage from './Website/ContactUsPage'
 import EnquireRecord from './Website/EnquireRecord'
 import StudentDashboard from './Student/StudentDashboard'
 import AdminDashboard from './Admin/AdminDashboard'
-import TeacherDashboard from './Teacher/TeacherDashboard'
+import TeacherDashboard from './Teacher/pages/TeacherDashboard'
+import Assignment from './Teacher/pages/Assignment'
 
 const App = () => {
   return (
@@ -36,6 +37,7 @@ const App = () => {
         {/* Teacher Routing */}
 
         <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
+        <Route path="/teacher/assignments" element={<Assignment />} />
 
 
 
