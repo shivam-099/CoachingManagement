@@ -1,11 +1,11 @@
 const EnquireTable = ({record}) => {
   return (
     <div>
-      <div className="lg:w-[700px] lg:col-span-7 xl:col-span-8 bg-white border border-neutral-200 rounded-2xl overflow-hidden">
+      <div className="lg:w-[700px] h-[400px]  lg:col-span-7 xl:col-span-8 bg-white border border-neutral-200 rounded-2xl overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]">
         <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
-            <thead>
-                <tr className="border-b border-neutral-200 bg-neutral-50/70 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+            <thead className="">
+                <tr className="border-b border-neutral-200 bg-neutral-50/70 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 ">
                 <th className="py-3.5 pl-5 pr-3">Student</th>
                 <th className="py-3.5 px-3 hidden sm:table-cell">Phone</th>
                 <th className="py-3.5 px-3 hidden md:table-cell">Class</th>
@@ -13,7 +13,7 @@ const EnquireTable = ({record}) => {
                 <th className="py-3.5 pl-3 pr-5 text-right hidden sm:table-cell">Date</th>
                 </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100">
+            <tbody className="divide-neutral-100">
 
                 {
                     record.map((std, index) => (
