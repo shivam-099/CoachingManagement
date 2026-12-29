@@ -7,13 +7,13 @@ import Footer from "../components/Footer"
 import { COURSES } from '../data/courses';
 
 
-
 const Home = () => {
+
   return (
     <div>
       <TopBar/>
       <Header navLinks={NAV_LINKS}/>
-      <Hero/>
+      <Hero />
       <Stats/>
       <Footer courses={COURSES}/>
     </div>

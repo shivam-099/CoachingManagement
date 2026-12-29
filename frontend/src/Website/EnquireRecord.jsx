@@ -1,5 +1,5 @@
 import Footer from '../components/Footer';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { COURSES } from '../data/courses';
 import EnquireStats from '../components/EnquireStats';
 import EnquireFilter from '../components/EnquireFilter';
@@ -8,6 +8,14 @@ import EnquireHeader from '../components/EnquireHeader';
 import EnquireTable from '../components/EnquireTable';
 
 export default function EnquireRecord() {
+
+  const [ refresh , setRefresh ] = useState(false)
+  const [ enquireStudent , setEnquireStudent ] = useState ([]);
+  useEffect( () => {
+    fetch("http://127.0.0.1:8000/api/enquire/")
+    .then( (resp) => resp.json() )
+    .then( (resp) => setEnquireStudent(resp));
+  }, [refresh])
 
   const [courses, setCourses] = useState([]);
 
@@ -23,7 +31,7 @@ export default function EnquireRecord() {
 
         <div className="flex gap-10 flex-col lg:flex-row">
 
-          < EnquireTable />
+          < EnquireTable record={enquireStudent} />
           < EnquireDetail />
 
         </div>

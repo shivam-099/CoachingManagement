@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { LuArrowRight,LuCheck,LuCircleCheck } from 'react-icons/lu';
+import EnquireForm from './EnquireForm';
 
 const EMPTY_FORM = {
   name: '',
@@ -8,12 +9,23 @@ const EMPTY_FORM = {
   targetExam: 'IIT-JEE',
 };
 
-const INPUT_CLASS =
-  'w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-200 text-neutral-900 placeholder:text-neutral-400 text-sm outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/5 transition-all';
 const Hero = () => {
 
-    const [heroForm, setHeroForm] = useState(EMPTY_FORM);
-    const [heroSubmitted, setHeroSubmitted] = useState(false);
+  const [ refresh , setRefresh ] = useState(false)
+  const newEnquire = (enquiry_name, number, target_class, message, date) => {
+    fetch("http://127.0.0.1:8000/api/enquire/",{
+      method : "POST",
+      body : JSON.stringify({enquiry_name, number, target_class, message, date}),
+      headers : {
+        "Content-Type" : "application/json"
+      }
+    }).then(resp => resp.json()).then(resp => setRefresh(!refresh))
+  }
+
+
+  const [heroForm, setHeroForm] = useState(EMPTY_FORM);
+  const [heroSubmitted, setHeroSubmitted] = useState(false);
+
   return (
     <section id="home" className="bg-white pt-6 pb-20 lg:pt-10 lg:pb-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -103,78 +115,8 @@ const Hero = () => {
                               Merit scholarships available up to 50%.
                             </p>
                           </div>
-    
-                          <form
-                            onSubmit={(e) => {
-                              e.preventDefault();
-                              setHeroSubmitted(true);
-                            }}
-                            className="space-y-4"
-                          >
-                            <div>
-                              <label
-                                htmlFor="hero-name"
-                                className="block text-xs font-medium text-neutral-700 mb-1.5"
-                              >
-                                Student name
-                              </label>
-
-                              <input id="hero-name" type="text" required placeholder="Student Full name" className={INPUT_CLASS}/>
-
-                            </div>
-    
-                            <div className="grid grid-cols-2 gap-3">
-                              <div>
-                              <label
-                                htmlFor="hero-phone"
-                                className="block text-xs font-medium text-neutral-700 mb-1.5"
-                              >
-                                Mobile number
-                              </label>
-
-                              <input id="hero-phone" type="tel" required pattern="[0-9+\s-]{10,15}" placeholder="10-digit mobile number" className={INPUT_CLASS}/>
-
-                            </div>
-                              <div>
-                                <label
-                                  htmlFor="hero-class"
-                                  className="block text-xs font-medium text-neutral-700 mb-1.5"
-                                >
-                                  Class
-                                </label>
-
-                                <select id="hero-class" className={INPUT_CLASS}>
-                                  <option>Class 8th-10th</option>
-                                  <option>Class 11th</option>
-                                  <option>Class 12th</option>
-                                  <option>Class 12th Pass / Dropper</option>
-                                </select>
-
-                              </div>
-                            </div>
-
-                            <div>
-                              <label
-                                htmlFor="hero-phone"
-                                className="block text-xs font-medium text-neutral-700 mb-1.5"
-                              >
-                                Message (optional)
-                              </label>
-
-                              <input id="hero-phone" type="tel" required pattern="[0-9+\s-]{10,15}" placeholder="Preferred batch timing or questions..." className={INPUT_CLASS}/>
-
-                            </div>
-    
-                            <button
-                              type="submit"
-                              className="w-full bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm py-3 rounded-xl transition-colors mt-1 cursor-pointer"
-                            >
-                              Request Callback
-                            </button>
-                            <p className="text-[11px] text-center text-neutral-400">
-                              Private &amp; spam-free. We respond within 24 hours.
-                            </p>
-                          </form>
+                        
+                          <EnquireForm onSave={newEnquire} />
                         </>
                       )}
                     </div>
