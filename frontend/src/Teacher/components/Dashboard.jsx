@@ -1,16 +1,3 @@
-import {
-  LuArrowUpRight,
-  LuBell,
-  LuBookOpen,
-  LuCalendarDays,
-  LuCheck,
-  LuChevronRight,
-  LuClock,
-  LuClipboardCheck,
-  LuFileText,
-  LuMenu,
-  LuUsers,
-} from 'react-icons/lu'
 import DashHeader from './DashHeader'
 import DashStat from './DashStat'
 import DashSchedule from './DashSchedule'
