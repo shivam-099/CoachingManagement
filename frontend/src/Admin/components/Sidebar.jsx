@@ -17,7 +17,7 @@ import {
   MdClose,
 } from "react-icons/md";
 import { useState } from "react";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -117,7 +117,7 @@ const Sidebar = () => {
 
         {/* BRAND HEADER */}
       <div className="h-[82px] px-6 flex items-center border-b border-white/10 shrink-0">
-        <div className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
 
           <div className="relative w-10 h-10 rounded-xl bg-white text-neutral-950 font-['Outfit'] font-bold text-sm flex items-center justify-center tracking-wide">
             OM
@@ -133,7 +133,7 @@ const Sidebar = () => {
             </p>
           </div>
 
-        </div>
+        </Link>
       </div>
 
       {/* SESSION CARD */}
