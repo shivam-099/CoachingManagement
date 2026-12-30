@@ -208,40 +208,6 @@ export default function StudentDashboard() {
         </div>
       </div>
 
-      {/* Syllabus Progress Row */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-neutral-950">Syllabus Progress</h2>
-          <Link
-            to="/student/results"
-            className="text-xs font-medium text-neutral-950 hover:text-orange-600 inline-flex items-center gap-1"
-          >
-            View results <LuChevronRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {SUBJECT_PROGRESS.map((sub) => (
-            <div
-              key={sub.name}
-              className="bg-white border border-neutral-200 rounded-2xl p-5 space-y-3"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-neutral-950">{sub.name}</span>
-                <span className="text-xs font-bold text-orange-600">{sub.progress}%</span>
-              </div>
-              <div className="h-1.5 rounded-full bg-neutral-100 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-neutral-950"
-                  style={{ width: `${sub.progress}%` }}
-                />
-              </div>
-              <div className="text-[11px] text-neutral-500">
-                {sub.chaptersDone} of {sub.totalChapters} chapters completed
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
     </StudentLayout>
   );
 }
