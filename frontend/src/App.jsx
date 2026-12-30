@@ -1,4 +1,4 @@
-import {  Route, Routes } from 'react-router'
+import { Route, Routes } from 'react-router'
 import Home from './Website/Home'
 import WhyUsPage from './Website/WhyUsPage'
 import CoursePage from './Website/CoursePage'
@@ -8,9 +8,19 @@ import FAQPage from './Website/FAQPage'
 import ContactUsPage from './Website/ContactUsPage'
 import EnquireRecord from './Website/EnquireRecord'
 import StudentDashboard from './Student/StudentDashboard'
-import AdminDashboard from './Admin/AdminDashboard'
 import TeacherDashboard from './Teacher/pages/TeacherDashboard'
 import Assignment from './Teacher/pages/Assignment'
+import Dashboard from './Admin/pages/Dashboard'
+import Teacher from './Admin/pages/Teacher'
+import Student from './Admin/pages/Student'
+import ClassesPage from './Admin/pages/ClassesPage'
+import BatchPage from './Admin/pages/BatchPage'
+import AssignmentPage from './Admin/pages/AssignmentPage'
+import ResultPage from './Admin/pages/ResultPage'
+import NoticePage from './Admin/pages/NoticePage'
+import GroupDiscussionPage from './Admin/pages/GroupDiscussionPage'
+import FeesPage from './Admin/pages/FeesPage'
+import ProfilePage from './Admin/pages/ProfilePage'
 
 const App = () => {
   return (
@@ -30,7 +40,17 @@ const App = () => {
 
         {/* Admin Routing */}
 
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/Admin/dashboard" element={<Dashboard/>} />
+        <Route path="/Admin/teacher" element={<Teacher/>} />
+        <Route path="/Admin/student" element={<Student/>} />
+        <Route path="/Admin/classes" element={<ClassesPage/>} />
+        <Route path="/Admin/batches" element={<BatchPage/>} />
+        <Route path="/Admin/assignments" element={<AssignmentPage/>} />
+        <Route path="/Admin/results" element={<ResultPage/>} />
+        <Route path="/Admin/notices" element={<NoticePage/>} />
+        <Route path="/Admin/group-discussion" element={<GroupDiscussionPage/>} />
+        <Route path="/Admin/fees" element={<FeesPage/>} />
+        <Route path="/Admin/profile" element={<ProfilePage/>} />
 
 
 
