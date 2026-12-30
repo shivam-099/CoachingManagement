@@ -10,6 +10,7 @@ import EnquireRecord from './Website/EnquireRecord'
 import StudentDashboard from './Student/StudentDashboard'
 import TeacherDashboard from './Teacher/pages/TeacherDashboard'
 import Assignment from './Teacher/pages/Assignment'
+import TeacherStudents from './Teacher/pages/Student'
 import Dashboard from './Admin/pages/Dashboard'
 import Teacher from './Admin/pages/Teacher'
 import Student from './Admin/pages/Student'
@@ -21,6 +22,7 @@ import NoticePage from './Admin/pages/NoticePage'
 import GroupDiscussionPage from './Admin/pages/GroupDiscussionPage'
 import FeesPage from './Admin/pages/FeesPage'
 import ProfilePage from './Admin/pages/ProfilePage'
+import Profile from './Admin/components/Profile'
 
 const App = () => {
   return (
@@ -57,7 +59,9 @@ const App = () => {
         {/* Teacher Routing */}
 
         <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
+        <Route path="/teacher/students" element={<TeacherStudents />} />
         <Route path="/teacher/assignments" element={<Assignment />} />
+        <Route path="/teacher/profile" element={<Profile />} />
 
 
 
