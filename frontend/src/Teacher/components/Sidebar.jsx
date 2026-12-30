@@ -34,7 +34,7 @@ const Sidebar = ({ isOpen, onClose }) => {
       >
         {/* Brand header — mirrors Website Header.jsx / EnquireHeader.jsx */}
         <div className="flex h-18 shrink-0 items-center justify-between gap-3 border-b border-neutral-200/70 px-5">
-          <Link to="/teacher/dashboard" onClick={onClose} className="group flex min-w-0 items-center gap-3">
+          <Link to="/" onClick={onClose} className="group flex min-w-0 items-center gap-3">
             <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-950 font-display text-sm font-bold tracking-wide text-white">
               OM
               <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-orange-600" />
