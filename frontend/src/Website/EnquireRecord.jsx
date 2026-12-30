@@ -1,11 +1,11 @@
-import Footer from '../components/Footer';
+import Footer from './components/Footer';
 import { useEffect, useState } from 'react';
-import { COURSES } from '../data/courses';
-import EnquireStats from '../components/EnquireStats';
-import EnquireFilter from '../components/EnquireFilter';
-import EnquireDetail from '../components/EnquireDetail';
-import EnquireHeader from '../components/EnquireHeader';
-import EnquireTable from '../components/EnquireTable';
+import { COURSES } from './data/courses';
+import EnquireStats from './components/EnquireStats';
+import EnquireFilter from './components/EnquireFilter';
+import EnquireDetail from './components/EnquireDetail';
+import EnquireHeader from './components/EnquireHeader';
+import EnquireTable from './components/EnquireTable';
 
 export default function EnquireRecord() {
 

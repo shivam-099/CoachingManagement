@@ -1,9 +1,9 @@
-import Course from "../components/Course"
-import Footer from "../components/Footer"
-import Header from "../components/Header"
-import TopBar from "../components/TopBar"
-import NAV_LINKS from "../data/nav"
-import { COURSES } from '../data/courses';
+import Course from "./components/Course"
+import Footer from "./components/Footer"
+import Header from "./components/Header"
+import TopBar from "./components/TopBar"
+import NAV_LINKS from "./data/nav"
+import { COURSES } from './data/courses';
 
 
 const CoursePage = () => {
