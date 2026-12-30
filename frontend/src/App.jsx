@@ -7,10 +7,16 @@ import FacultyPage from './Website/FacultyPage'
 import FAQPage from './Website/FAQPage'
 import ContactUsPage from './Website/ContactUsPage'
 import EnquireRecord from './Website/EnquireRecord'
-import StudentDashboard from './Student/StudentDashboard'
+import StudentDashboard from './Student/pages/StudentDashboard'
+import StudentClasses from './Student/pages/StudentClasses'
+import StudentAssignment from './Student/pages/StudentAssignment'
+import StudentResult from './Student/pages/StudentResult'
+import StudentDiscussion from './Student/pages/StudentDiscussion'
+import StudentFees from './Student/pages/StudentFees'
+import StudentProfile from './Student/pages/StudentProfile'
 import TeacherDashboard from './Teacher/pages/TeacherDashboard'
-import Assignment from './Teacher/pages/Assignment'
 import MyClasses from './Teacher/pages/MyClasses'
+import Assignment from './Teacher/pages/Assignment'
 import Dashboard from './Admin/pages/Dashboard'
 import Teacher from './Admin/pages/Teacher'
 import Student from './Admin/pages/Student'
@@ -22,6 +28,7 @@ import NoticePage from './Admin/pages/NoticePage'
 import GroupDiscussionPage from './Admin/pages/GroupDiscussionPage'
 import FeesPage from './Admin/pages/FeesPage'
 import ProfilePage from './Admin/pages/ProfilePage'
+import Profile from './Admin/components/Profile'
 
 const App = () => {
   return (
@@ -60,13 +67,19 @@ const App = () => {
         <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
         <Route path="/teacher/classes" element={<MyClasses />} />
         <Route path="/teacher/assignments" element={<Assignment />} />
+        <Route path="/teacher/profile" element={<Profile />} />
 
 
 
         {/* Student Routing */}
 
         <Route path="/student/dashboard" element={<StudentDashboard />} />
-
+        <Route path="/student/classes" element={<StudentClasses />} />
+        <Route path="/student/assignments" element={<StudentAssignment />} />
+        <Route path="/student/results" element={<StudentResult />} />
+        <Route path="/student/discussion" element={<StudentDiscussion />} />
+        <Route path="/student/fees" element={<StudentFees />} />
+        <Route path="/student/profile" element={<StudentProfile />} />
 
 
       </Routes>
