@@ -10,6 +10,7 @@ import EnquireRecord from './Website/EnquireRecord'
 import StudentDashboard from './Student/StudentDashboard'
 import TeacherDashboard from './Teacher/pages/TeacherDashboard'
 import Assignment from './Teacher/pages/Assignment'
+import MyClasses from './Teacher/pages/MyClasses'
 import Dashboard from './Admin/pages/Dashboard'
 import Teacher from './Admin/pages/Teacher'
 import Student from './Admin/pages/Student'
@@ -57,6 +58,7 @@ const App = () => {
         {/* Teacher Routing */}
 
         <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
+        <Route path="/teacher/classes" element={<MyClasses />} />
         <Route path="/teacher/assignments" element={<Assignment />} />
 
 

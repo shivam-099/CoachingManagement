@@ -36,6 +36,12 @@ const DashHeader = ({ onOpenSidebar }) => {
           <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full border-2 border-white bg-orange-600" />
         </button>
         <Link
+          to="/teacher/classes"
+          className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-5 py-3 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:text-neutral-950"
+        >
+          My classes
+        </Link>
+        <Link
           to="/teacher/assignments"
           className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
         >
