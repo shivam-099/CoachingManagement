@@ -7,6 +7,7 @@ import DueAssignment from '../components/DueAssignment';
 
 export default function StudentDashboard() {
   return (
+    
     <StudentLayout
       eyebrow="Student Portal"
       title="Welcome back, Aarav"
@@ -18,7 +19,6 @@ export default function StudentDashboard() {
   
         <TodayClass />
 
-      
         <div className="lg:col-span-5 space-y-6">
 
           <DueAssignment />
