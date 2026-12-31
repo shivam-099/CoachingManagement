@@ -46,7 +46,7 @@ const TodayClass = () => {
             <p className="text-xs text-neutral-500 mt-0.5">Monday · 3 scheduled lectures</p>
         </div>
         <Link
-            to="/student/classes"
+            to="/student/timetable"
             className="text-xs font-medium text-neutral-950 hover:text-orange-600 inline-flex items-center gap-1"
         >
             Full timetable <LuChevronRight className="w-3.5 h-3.5" />
