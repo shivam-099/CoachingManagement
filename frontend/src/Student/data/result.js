@@ -1,0 +1,48 @@
+
+const RESULTS = [
+  {
+    id: 'res-1',
+    exam: 'Monthly Mock Test #06',
+    type: 'JEE Main Pattern',
+    date: '22 Dec 2026',
+    score: '246 / 300',
+    percent: '82.0%',
+    rank: 'Rank #4',
+  },
+  {
+    id: 'res-2',
+    exam: 'Physics Part Test — Mechanics II',
+    type: 'Subject Test',
+    date: '15 Dec 2026',
+    score: '88 / 100',
+    percent: '88.0%',
+    rank: 'Rank #2',
+  },
+  {
+    id: 'res-3',
+    exam: 'Chemistry Unit Test — Organic I',
+    type: 'Subject Test',
+    date: '08 Dec 2026',
+    score: '79 / 100',
+    percent: '79.0%',
+    rank: 'Rank #7',
+  },
+  {
+    id: 'res-4',
+    exam: 'Monthly Mock Test #05',
+    type: 'JEE Main Pattern',
+    date: '24 Nov 2026',
+    score: '231 / 300',
+    percent: '77.0%',
+    rank: 'Rank #6',
+  },
+  {
+    id: 'res-5',
+    exam: 'Mathematics Unit Test — Calculus I',
+    type: 'Subject Test',
+    date: '12 Nov 2026',
+    score: '84 / 100',
+    percent: '84.0%',
+    rank: 'Rank #3',
+  },
+];
