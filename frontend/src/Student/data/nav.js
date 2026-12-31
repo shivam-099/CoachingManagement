@@ -5,4 +5,5 @@ const NAV_ITEMS = [
   { label: 'Results', to: '/student/results', icon: LuTrophy },
   { label: 'Discussion', to: '/student/discussion', icon: LuMessageSquare },
   { label: 'Fees', to: '/student/fees', icon: LuWallet },
+  { label: 'Schedule', to: '/student/timetable'},
 ];

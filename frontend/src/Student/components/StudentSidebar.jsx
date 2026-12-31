@@ -118,6 +118,28 @@ const StudentSidebar = () => {
               )}
             </NavLink>
 
+            <NavLink to="/student/timetable" onClick={() => setIsOpen(false)} className={navLinkClass}>
+              {({ isActive }) => (
+                <>
+                  <span className="flex items-center gap-3">
+                    <LuCalendar
+                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-neutral-400'}`}
+                    />
+                    <span>Time Table</span>
+                  </span>
+                  <span
+                    className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                      isActive
+                        ? 'bg-white/15 text-white'
+                        : 'bg-orange-50 text-orange-700 border border-orange-200/70'
+                    }`}
+                  >
+                    3 Today
+                  </span>
+                </>
+              )}
+            </NavLink>
+
             <NavLink to="/student/assignments" onClick={() => setIsOpen(false)} className={navLinkClass}>
               {({ isActive }) => (
                 <>

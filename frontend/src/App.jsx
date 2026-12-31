@@ -29,6 +29,7 @@ import GroupDiscussionPage from './Admin/pages/GroupDiscussionPage'
 import FeesPage from './Admin/pages/FeesPage'
 import ProfilePage from './Admin/pages/ProfilePage'
 import Profile from './Admin/components/Profile'
+import TimeTable from './Student/components/TimeTable'
 
 const App = () => {
   return (
@@ -80,6 +81,7 @@ const App = () => {
         <Route path="/student/discussion" element={<StudentDiscussion />} />
         <Route path="/student/fees" element={<StudentFees />} />
         <Route path="/student/profile" element={<StudentProfile />} />
+        <Route path="/student/timetable" element={<TimeTable />} />
 
 
       </Routes>
