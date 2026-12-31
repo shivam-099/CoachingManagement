@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  LuCheck,
-  LuGraduationCap,
-  LuMail,
-  LuMapPin,
-  LuPhone,
-  LuSave,
-} from 'react-icons/lu';
+
 import StudentLayout from '../components/StudentLayout';
 import ProfileForm from '../components/ProfileForm';
 import StudentCard from '../components/StudentCard';

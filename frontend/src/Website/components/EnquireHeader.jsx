@@ -52,13 +52,12 @@ const EnquireHeader = () => {
             >
               <LuDownload className="w-3.5 h-3.5" /> Export CSV
             </button>
-            <button
-              type="button"
+            <Link to="/contact-us"
               className="hidden sm:inline-flex bg-neutral-950 hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 rounded-full transition-colors items-center gap-1.5 cursor-pointer"
             >
               <LuPlus className="w-4 h-4" />
               <span>Add Enquiry</span>
-            </button>
+            </Link>
             <Link
               to="/"
               className="hidden md:inline-flex items-center gap-1 text-xs font-medium text-neutral-600 hover:text-neutral-950 pl-2 transition-colors"
